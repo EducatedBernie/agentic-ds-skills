@@ -5,7 +5,12 @@ data-science team, run end to end on **Titanic** and **Adult Income**. The team 
 makes the common reward hacks (leakage, test-set peeking, metric shopping, baseline-free claims,
 endless tuning) either **impossible** or **detected by an audit**.
 
-<!--VIDEO-->
+## 🎥 Video walkthrough (10.6 min)
+
+[![Watch the walkthrough on YouTube](https://img.youtube.com/vi/v9DNhMld69w/maxresdefault.jpg)](https://youtu.be/v9DNhMld69w)
+
+**YouTube: https://youtu.be/v9DNhMld69w** (narrated, with chapters). The full-quality file is also in the repo:
+[`video/agentic_ds_skills_walkthrough.mp4`](video/agentic_ds_skills_walkthrough.mp4). Script: [`video/script.json`](video/script.json).
 
 ## Results (single holdout, evaluated exactly once)
 
