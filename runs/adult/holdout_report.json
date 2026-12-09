@@ -1,0 +1,91 @@
+{
+  "model": "hist_gb",
+  "params": {
+    "l2_regularization": 1.0,
+    "learning_rate": 0.1,
+    "max_leaf_nodes": 31
+  },
+  "threshold": 0.4,
+  "n_holdout": 9758,
+  "positive_rate_holdout": 0.23939331830293092,
+  "primary_metric": "roc_auc",
+  "metrics_at_frozen_threshold": {
+    "roc_auc": 0.925823715038224,
+    "average_precision": 0.8199979396100988,
+    "f1": 0.7174457429048414,
+    "balanced_accuracy": 0.818286953725134,
+    "accuracy": 0.8612420577987292,
+    "precision": 0.6999185667752443,
+    "recall": 0.7358732876712328,
+    "brier": 0.09006398027171304,
+    "log_loss": 0.2827854060837242
+  },
+  "bootstrap_95ci": {
+    "roc_auc": [
+      0.9203933110710129,
+      0.9311273002372477
+    ],
+    "average_precision": [
+      0.8060741614878365,
+      0.8329923002047127
+    ],
+    "f1": [
+      0.7032822067654618,
+      0.7311499436244606
+    ],
+    "balanced_accuracy": [
+      0.809341847494814,
+      0.8275828122769869
+    ],
+    "accuracy": [
+      0.8548882967821275,
+      0.8674933387989342
+    ],
+    "precision": [
+      0.6822375894244718,
+      0.7175883436716942
+    ],
+    "recall": [
+      0.7190953135301008,
+      0.7534437875752966
+    ],
+    "brier": [
+      0.08643586533100171,
+      0.09350400094767806
+    ],
+    "log_loss": [
+      0.27256732649423293,
+      0.29234052026703056
+    ]
+  },
+  "metrics_at_0.5": {
+    "roc_auc": 0.925823715038224,
+    "average_precision": 0.8199979396100988,
+    "f1": 0.7053654024051804,
+    "balanced_accuracy": 0.7952216176085167,
+    "accuracy": 0.8694404591104734,
+    "precision": 0.7671026156941649,
+    "recall": 0.6528253424657534,
+    "brier": 0.09006398027171304,
+    "log_loss": 0.2827854060837242
+  },
+  "baseline_dummy_most_frequent": {
+    "roc_auc": 0.5,
+    "average_precision": 0.23939331830293092,
+    "f1": 0.0,
+    "balanced_accuracy": 0.5,
+    "accuracy": 0.760606681697069,
+    "precision": 0.0,
+    "recall": 0.0,
+    "brier": 0.23939331830293092,
+    "log_loss": 8.26835229130061
+  },
+  "cv_vs_holdout": {
+    "cv_mean": 0.929080657206927,
+    "cv_std": 0.0017178316885491389,
+    "holdout": 0.925823715038224,
+    "gap": -0.003256942168702981,
+    "within_2_std": true
+  },
+  "evaluations_of_this_holdout": 1
+}

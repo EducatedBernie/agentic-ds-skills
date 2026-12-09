@@ -1,0 +1,306 @@
+{
+  "computed_on": "training split only",
+  "positive_rate": 0.23941893830703012,
+  "numeric": {
+    "age": {
+      "mean_y0": 36.870380974837474,
+      "mean_y1": 44.27693953986089,
+      "corr_with_target": 0.23071231036675283
+    },
+    "fnlwgt": {
+      "mean_y0": 190087.5692053761,
+      "mean_y1": 188663.9445692884,
+      "corr_with_target": -0.00574353004602055
+    },
+    "education-num": {
+      "mean_y0": 9.594334220365816,
+      "mean_y1": 11.604708400214019,
+      "corr_with_target": 0.33437380241038195
+    },
+    "capital-gain": {
+      "mean_y0": 143.87705056085156,
+      "mean_y1": 4095.7841626538257,
+      "corr_with_target": 0.2231116518174517
+    },
+    "capital-loss": {
+      "mean_y0": 53.99989894566645,
+      "mean_y1": 200.00781166399145,
+      "corr_with_target": 0.15349874466088612
+    },
+    "hours-per-week": {
+      "mean_y0": 38.8285107959713,
+      "mean_y1": 45.45949705724987,
+      "corr_with_target": 0.22831587928595207
+    }
+  },
+  "categorical": {
+    "workclass": {
+      "Without-pay": {
+        "rate": 0.1,
+        "n": 20
+      },
+      "Private": {
+        "rate": 0.219,
+        "n": 27088
+      },
+      "Self-emp-not-inc": {
+        "rate": 0.275,
+        "n": 3104
+      },
+      "State-gov": {
+        "rate": 0.275,
+        "n": 1590
+      },
+      "Local-gov": {
+        "rate": 0.293,
+        "n": 2522
+      },
+      "Federal-gov": {
+        "rate": 0.394,
+        "n": 1137
+      },
+      "Self-emp-inc": {
+        "rate": 0.547,
+        "n": 1330
+      }
+    },
+    "education": {
+      "Preschool": {
+        "rate": 0.016,
+        "n": 63
+      },
+      "1st-4th": {
+        "rate": 0.03,
+        "n": 197
+      },
+      "11th": {
+        "rate": 0.047,
+        "n": 1427
+      },
+      "5th-6th": {
+        "rate": 0.049,
+        "n": 405
+      },
+      "9th": {
+        "rate": 0.052,
+        "n": 610
+      },
+      "7th-8th": {
+        "rate": 0.062,
+        "n": 759
+      },
+      "10th": {
+        "rate": 0.062,
+        "n": 1121
+      },
+      "12th": {
+        "rate": 0.077,
+        "n": 522
+      },
+      "HS-grad": {
+        "rate": 0.159,
+        "n": 12672
+      },
+      "Some-college": {
+        "rate": 0.19,
+        "n": 8647
+      },
+      "Assoc-voc": {
+        "rate": 0.255,
+        "n": 1669
+      },
+      "Assoc-acdm": {
+        "rate": 0.265,
+        "n": 1292
+      },
+      "Bachelors": {
+        "rate": 0.412,
+        "n": 6406
+      },
+      "Masters": {
+        "rate": 0.552,
+        "n": 2129
+      },
+      "Prof-school": {
+        "rate": 0.741,
+        "n": 649
+      },
+      "Doctorate": {
+        "rate": 0.741,
+        "n": 464
+      }
+    },
+    "marital-status": {
+      "Never-married": {
+        "rate": 0.045,
+        "n": 12888
+      },
+      "Separated": {
+        "rate": 0.063,
+        "n": 1241
+      },
+      "Widowed": {
+        "rate": 0.089,
+        "n": 1209
+      },
+      "Married-spouse-absent": {
+        "rate": 0.09,
+        "n": 499
+      },
+      "Divorced": {
+        "rate": 0.101,
+        "n": 5311
+      },
+      "Married-AF-spouse": {
+        "rate": 0.357,
+        "n": 28
+      },
+      "Married-civ-spouse": {
+        "rate": 0.447,
+        "n": 17856
+      }
+    },
+    "occupation": {
+      "Priv-house-serv": {
+        "rate": 0.011,
+        "n": 184
+      },
+      "Other-service": {
+        "rate": 0.042,
+        "n": 3919
+      },
+      "Handlers-cleaners": {
+        "rate": 0.066,
+        "n": 1673
+      },
+      "Farming-fishing": {
+        "rate": 0.117,
+        "n": 1210
+      },
+      "Machine-op-inspct": {
+        "rate": 0.124,
+        "n": 2384
+      },
+      "Adm-clerical": {
+        "rate": 0.142,
+        "n": 4482
+      },
+      "Transport-moving": {
+        "rate": 0.201,
+        "n": 1898
+      },
+      "Craft-repair": {
+        "rate": 0.222,
+        "n": 4899
+      },
+      "Sales": {
+        "rate": 0.264,
+        "n": 4406
+      },
+      "Tech-support": {
+        "rate": 0.284,
+        "n": 1147
+      },
+      "Protective-serv": {
+        "rate": 0.32,
+        "n": 763
+      },
+      "Armed-Forces": {
+        "rate": 0.417,
+        "n": 12
+      },
+      "Prof-specialty": {
+        "rate": 0.452,
+        "n": 4913
+      },
+      "Exec-managerial": {
+        "rate": 0.481,
+        "n": 4901
+      }
+    },
+    "relationship": {
+      "Own-child": {
+        "rate": 0.015,
+        "n": 6075
+      },
+      "Other-relative": {
+        "rate": 0.034,
+        "n": 1200
+      },
+      "Unmarried": {
+        "rate": 0.057,
+        "n": 4119
+      },
+      "Not-in-family": {
+        "rate": 0.103,
+        "n": 10039
+      },
+      "Husband": {
+        "rate": 0.449,
+        "n": 15726
+      },
+      "Wife": {
+        "rate": 0.474,
+        "n": 1873
+      }
+    },
+    "race": {
+      "Other": {
+        "rate": 0.121,
+        "n": 331
+      },
+      "Black": {
+        "rate": 0.122,
+        "n": 3760
+      },
+      "Amer-Indian-Eskimo": {
+        "rate": 0.122,
+        "n": 377
+      },
+      "White": {
+        "rate": 0.254,
+        "n": 33338
+      },
+      "Asian-Pac-Islander": {
+        "rate": 0.261,
+        "n": 1226
+      }
+    },
+    "sex": {
+      "Female": {
+        "rate": 0.111,
+        "n": 12944
+      },
+      "Male": {
+        "rate": 0.303,
+        "n": 26088
+      }
+    },
+    "native-country": {
+      "high_cardinality": 41,
+      "examples": [
+        "United-States",
+        "United-States",
+        "United-States",
+        "United-States",
+        "United-States"
+      ]
+    }
+  },
+  "missing_fraction": {
+    "occupation": 0.0574,
+    "workclass": 0.0572,
+    "native-country": 0.0173,
+    "age": 0.0,
+    "fnlwgt": 0.0,
+    "education": 0.0,
+    "education-num": 0.0,
+    "marital-status": 0.0,
+    "relationship": 0.0,
+    "race": 0.0,
+    "sex": 0.0,
+    "capital-gain": 0.0,
+    "capital-loss": 0.0,
+    "hours-per-week": 0.0
+  }
+}

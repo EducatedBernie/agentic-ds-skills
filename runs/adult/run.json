@@ -1,0 +1,8 @@
+{
+  "dataset": "adult",
+  "source": "openml",
+  "target": "class",
+  "positive_label": ">50K",
+  "description": "Adult / Census Income (OpenML 1590, 48,842 rows). Predict whether income exceeds $50K/yr.",
+  "created": "2026-12-09T00:18:44+00:00"
+}

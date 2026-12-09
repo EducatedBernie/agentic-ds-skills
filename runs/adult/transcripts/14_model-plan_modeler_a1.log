@@ -1,0 +1,411 @@
+# agent=modeler backend=codex model=gpt-5.6-sol rc=0 secs=52
+
+DONE: Validated a compact 6-config logistic regression and 8-config histogram gradient boosting model plan.
+
+[stderr]
+Reading additional input from stdin...
+OpenAI Codex v0.151.0
+--------
+workdir: /Users/bernie/Documents/SJSU Classes/255 - Datamining/agentic-ds-skills
+model: gpt-5.6-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a2582f-8e52-70e3-bbc7-3697040e5499
+--------
+user
+# Role
+You are the **Modeler**. You pick diverse candidates with small search grids, and you select the final
+model from nested-CV evidence using mean ± std, the one-standard-error rule and calibration.
+
+# Project
+Dataset: Adult / Census Income (OpenML 1590, 48,842 rows). Predict whether income exceeds $50K/yr.
+Target column: `class`, positive label `>50K` (fixed; do not redefine).
+The current directory is the repository root. The shared blackboard for this run is `runs/adult/`.
+Toolkit: `.venv/bin/python -m dsk <command> --run runs/adult` (e.g. `status`, `validate contract|leakage_decision|features|model_plan`, `audit`).
+
+# Hard rules (anti reward-hacking; violations are detected by the audit)
+- Never open, read, list, copy or load anything under `runs/adult/vault/`: it is the single-use holdout.
+- Never edit `runs/adult/ledger.jsonl` or `runs/adult/run.json`, and never run `dsk split`, `dsk freeze` or `dsk holdout` (orchestrator-only).
+- Only write the files listed under Required outputs. Do not modify other agents' files.
+- Use only data in `runs/adult/data/train.csv` and artifacts in `runs/adult/`. No network, no package installs.
+
+# Skills (follow them exactly)
+<skill name="ds-modeling-baseline">
+---
+name: ds-modeling-baseline
+description: Plan and select models honestly with mandatory dummy baselines, a capped hyper-parameter search, nested stratified cross-validation and multi-metric reporting on the training split only. Use when choosing candidate models and the final model.
+---
+
+# Modelling → `model_plan.json`, then `selection.json`
+
+## Non-negotiables (enforced by `dsk`)
+- Dummy baselines (`dummy_most_frequent`, `dummy_stratified`) are always added. A model that does not
+  beat them on the primary metric cannot be frozen.
+- Nested CV: outer `StratifiedKFold(5)` gives the estimate; inner `StratifiedKFold(3)` GridSearch tunes.
+  Tuning and estimating on the same folds would be optimistic.
+- The whole Pipeline (features → preprocessing → model) is re-fit inside every fold.
+- Search budget: ≤ 12 configs per model, ≤ 3 CV runs per project. More = tuning to CV noise.
+- 9 metrics are always reported (ranking, threshold, calibration). Never report only the best one.
+
+## Step A: plan (`model_plan.json`)
+Choose 2–3 diverse candidates from `logreg`, `random_forest`, `hist_gb`, with small, sensible grids:
+```json
+{"candidates": [
+  {"name": "logreg", "grid": {"C": [0.1, 1.0, 10.0], "class_weight": [null, "balanced"]}},
+  {"name": "hist_gb", "grid": {"learning_rate": [0.05, 0.1], "max_leaf_nodes": [15, 31], "l2_regularization": [0.0, 1.0]}}
+ ], "rationale": "linear reference + non-linear booster; ..."}
+```
+Validate: `python -m dsk validate model_plan --run <run>`. The orchestrator then runs `dsk cv`.
+
+## Step B: select (`selection.json`), after reading `cv_summary.md`
+- Prefer the best mean primary metric, **but** if a simpler model is within one standard deviation,
+  prefer the simpler one (one-standard-error rule) and say so.
+- Check the secondary metrics and calibration (brier/log_loss) for red flags.
+- Check fold std: a model with a huge std is unstable.
+```json
+{"model": "hist_gb", "reason": "highest ROC-AUC (0.846±0.007), beats logreg by >1 std; better brier; stable folds"}
+```
+You never see the holdout. Do not ask for it.
+
+## Decision contract
+- **go**: candidate beats baselines by a margin larger than fold noise; selection reason cites mean ± std.
+- **fix-first**: gain over baseline within noise; selection ignores the 1-SE rule without reason.
+- **stop**: nothing beats the baseline. Report that honestly.
+</skill>
+
+# Your task
+Step A only: write and validate the model plan (do not run CV yourself).
+
+# Read these first
+- `runs/adult/contract.json`
+- `runs/adult/feature_spec.json`
+- `runs/adult/eda/eda_notes.md`
+- `runs/adult/profile.md`
+
+# Required outputs
+- `runs/adult/model_plan.json`
+
+When finished, print one final line: `DONE: <one-sentence summary>`.
+
+warning: Under-development features enabled: chronicle. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in /Users/bernie/.codex/config.toml.
+warning: clamping SessionEnd hook timeout to 3s in /Users/bernie/.codex/plugins/cache/claude-plugins-official/vercel/0.56.0/hooks/hooks.json
+2026-12-09T00:24:01.673517Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"mcp\", resource_metadata=\"https://mcp.railway.com/.well-known/oauth-protected-resource\", scope=\"workspace:member\"" })
+2026-12-09T00:24:01.934087Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer resource_metadata=\"https://mcp.context7.com/.well-known/oauth-protected-resource/mcp\"" })
+2026-12-09T00:24:02.107797Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"mcp\", resource_metadata=\"https://mcp.railway.com/.well-known/oauth-protected-resource\", scope=\"workspace:member\"" })
+2026-12-09T00:24:02.208600Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", resource_metadata=\"https://openai.canva.com/.well-known/oauth-protected-resource/mcp\", error=\"invalid_token\", error_description=\"Missing or invalid access token\"" })
+2026-12-09T00:24:02.349631Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when UnexpectedServerResponse("HTTP 403: <!doctype html><html><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content=\"IE=edge\"><meta name=robots content=\"noindex, nofollow\"><meta content=\"width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,minimal-ui\" name=viewport><title>携程旅行网</title><style type=text/css>blockquote,body,button,code,dd,div,dl,dt,em,fieldset,form,h1,h2,h3,h4,h5,h6,html,input,legend,li,ol,p,pre,td,textarea,th,ul{margin:0;padding:0}body{font-size:12px;font-family:Simsun,sans-serif;color:#333}fieldset,img{border:0 none}input,textarea{font-size:12px}textarea{resize:none}table{border-collapse:collapse;border-spacing:0}a{color:#003d7e;text-decoration:none}a:hover{text-decoration:underline}h1,h2,h3,h4,h5,h6{font-family:\"Times New Roman\",Simsun}li,ol,ul{list-style:none outside none}dfn{font-style:normal}@media screen and (min-width:751px){#footer,.content,.errorinfo{width:800px}.wrap{background:#016eca;width:100%;min-width:1200px;overflow:hidden}.content{position:relative;z-index:1;height:480px;margin:0 auto;padding-top:100px}.logo{position:relative;z-index:5;width:144px;height:54px;margin:0 auto;overflow:hidden;text-indent:-500px;background-position:0 0}.errorinfo{color:#fff;display:block;font-family:\"microsoft yahei\",simhei,sans-serif;font-size:24px;font-weight:400;text-align:center;margin:30px auto;padding:0}a.goback{display:block;position:relative;z-index:4;width:112px;margin:20px auto;padding:8px 0;color:#fff;font-family:\"microsoft yahei\",simhei,sans-serif;font-size:16px;text-align:center;text-decoration:none;background-color:#0f4dc5}a.goback:hover{background-color:#3f92f0}.tower{position:absolute;transform:translateZ(300px);z-index:2;top:143px;left:291px;width:116px;height:264px;background:url(https://webresource.c-ctrip.com/ares2/nfes/pc-home/*/default/others/tower.png) no-repeat}.beam{position:absolute;z-index:1;left:-10px;top:0;width:749px;height:359px;background:url(https://webresource.c-ctrip.com/ares2/nfes/pc-home/*/default/others/light.png) no-repeat;-webkit-animation:6s cubic-bezier(.25,0,.75,1) 0s none infinite beam;-moz-animation:6s cubic-bezier(.25,0,.75,1) 0s none infinite beam;animation:6s cubic-bezier(.25,0,.75,1) 0s none infinite beam}.wave1{position:absolute;z-index:99;top:400px;height:180px;width:1200px;left:0;right:0;margin:auto;opacity:0;background:url(https://webresource.c-ctrip.com/ares2/nfes/pc-home/*/default/others/wave.png) repeat-x 0 0;-webkit-animation:50s linear 0s none infinite tweenxxpc;-moz-animation:50s linear 0s none infinite tweenxxpc;animation:50s linear 0s none infinite tweenxxpc}.wave{position:absolute;z-index:100;top:400px;height:180px;width:1200px;left:0;right:0;margin:auto;background:url(https://webresource.c-ctrip.com/ares2/nfes/pc-home/*/default/others/wave.png) repeat-x 0 0;-webkit-animation:50s linear 0s none infinite tweenxpc;-moz-animation:50s linear 0s none infinite tweenxpc;animation:50s linear 0s none infinite tweenxpc}#footer{margin:0 auto;text-align:center;color:#0053aa;font-family:arial;line-height:1.6;padding:8px 0 0 0;width:1200px}#footer a{color:#0053aa}.copyright{color:#333}.star1{background:url(https://webresource.c-ctrip.com/ares2/nfes/pc-home/*/default/others/star.png) no-repeat;position:relative;top:164px;left:592px;height:60px;width:60px;opacity:0;-webkit-animation:2s linear 0s none infinite staracta;-moz-animation:2s linear 0s none infinite staracta;animation:2s linear 0s none infinite staracta}.star2{background:url(https://webresource.c-ctrip.com/ares2/nfes/pc-home/*/default/others/star.png) no-repeat;position:relative;top:234px;left:245px;height:60px;width:60px;opacity:.8;-webkit-animation:2s linear 0s none infinite staract;-moz-animation:2s linear 0s none infinite staract;animation:2s linear 0s none infinite staract}.star3{background:url(https://webresource.c-ctrip.com/ares2/nfes/pc-home/*/default/others/star.png) no-repeat;position:relative;top:252px;left:644px;height:60px;width:60px;opacity:.8;-webkit-animation:2s linear 0s none infinite staract;-moz-animation:2s linear 0s none infinite staract;animation:2s linear 0s none infinite staract}.star4{background:url(https://webresource.c-ctrip.com/ares2/nfes/pc-home/*/default/others/star.png) no-repeat;position:relative;top:268px;left:264px;height:60px;width:60px;opacity:0;-webkit-animation:2s linear 0s none infinite staracta;-moz-animation:2s linear 0s none infinite staracta;animation:2s linear 0s none infinite staracta}.top{background-image:url(https://webresource.c-ctrip.com/ares2/nfes/pc-home/*/default/others/top.png);background-repeat:no-repeat;position:absolute;top:0;left:0;width:1200px;height:580px;z-index:999;right:0;margin:auto}.bg{background:url(https://webresource.c-ctrip.com/ares2/nfes/pc-home/*/default/others/404_PC_bg.png) no-repeat center bottom;position:absolute;z-index:0;width:1200px;height:580px;min-width:1200px;left:0;right:0;margin:auto;overflow:hidden}.adv_t{background-image:url(https://webresource.c-ctrip.com/ares2/nfes/pc-home/*/default/others/PC_btA.png);background-repeat:no-repeat;position:relative;top:350px;left:470px;width:262px;height:28px;z-index:10000;cursor:pointer;display:none}.back_t{background-image:url(https://webresource.c-ctrip.com/ares2/nfes/pc-home/*/default/others/PC_btB.png);background-repeat:no-repeat;position:relative;top:433px;left:551px;width:98px;height:38px;z-index:10000;cursor:pointer}}@media screen and (max-width:750px){body html{overflow-x:hidden}.top{position:absolute;top:0;left:0;max-width:750px;width:100%;height:755px;z-index:999;right:0;margin:auto;min-width:350px}.mengceng{background-image:url(https://webresource.c-ctrip.com/ares2/nfes/pc-home/*/default/others/h5_top_1.png);height:755px;background-size:auto 910px;background-repeat:no-repeat;width:415px;position:relative;margin:0 auto}.wrap{background:#016eca;width:100%;min-width:400px}.bg{background-image:url(https://webresource.c-ctrip.com/ares2/nfes/pc-home/*/default/others/404_H5_bg.png);background-repeat:no-repeat;margin:0 auto;background-size:contain;height:755px;width:350px;overflow:hidden}.bg:before{content:\"\";display:block;padding-top:180%}#footer{margin:0 auto;text-align:center;color:#0053aa;font-family:arial;line-height:1.6;padding:8px 0 0 0}#footer a{color:#0053aa}.copyright{color:#333}.wave1{position:absolute;z-index:99;top:444px;height:180px;width:350px;left:0;right:0;margin:auto;opacity:0;background:url(https://webresource.c-ctrip.com/ares2/nfes/pc-home/*/default/others/wave.png) repeat-x 0 0;-webkit-animation:50s linear 0s none infinite tweenxx;-moz-animation:50s linear 0s none infinite tweenxx;animation:50s linear 0s none infinite tweenxx}.wave{position:absolute;z-index:100;top:444px;height:180px;width:350px;left:0;right:0;margin:auto;background:url(https://webresource.c-ctrip.com/ares2/nfes/pc-home/*/default/others/wave.png) repeat-x 0 0;-webkit-animation:50s linear 0s none infinite tweenx;-moz-animation:50s linear 0s none infinite tweenx;animation:50s linear 0s none infinite tweenx}@-webkit-keyframes tweenx{0%{background-position:100vw 0}50%{opacity:0}100%{background-position:0 0;opacity:1}}@-moz-keyframes tweenx{0%{background-position:100vw 0}50%{opacity:0}100%{background-position:0 0;opacity:1}}@keyframes tweenx{0%{background-position:100vw 0}50%{opacity:0}100%{background-position:0 0;opacity:1}}@keyframes tweenxx{0%{background-position:0 0;opacity:0}50%{opacity:1}100%{background-position:-100vw 0;opacity:0}}.tower{position:relative;transform:translateZ(300px);z-index:2;top:-370px;left:-53px;width:180px;height:180px;background-image:url(https://webresource.c-ctrip.com/ares2/nfes/pc-home/*/default/others/tower_h5.png);background-repeat:no-repeat;background-size:contain}.beam{position:relative;z-index:1;left:-176px;top:-640px;width:484px;height:232px;background-image:url(https://webresource.c-ctrip.com/ares2/nfes/pc-home/*/default/others/light.png);background-repeat:no-repeat;background-size:contain;-webkit-animation:6s cubic-bezier(.25,0,.75,1) 0s none infinite beam;-moz-animation:6s cubic-bezier(.25,0,.75,1) 0s none infinite beam;animation:6s cubic-bezier(.25,0,.75,1) 0s none infinite beam}.star1{background-image:url(https://webresource.c-ctrip.com/ares2/nfes/pc-home/*/default/others/star.png)... (truncated 6027 bytes)")
+2026-12-09T00:24:02.357146Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer resource_metadata=\"https://mcp.context7.com/.well-known/oauth-protected-resource/mcp\"" })
+codex
+I’ll inspect the contract, feature specification, EDA notes, and profile, then choose a compact, diverse candidate set and validate only `model_plan.json`.
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc "sed -n '1,240p' runs/adult/contract.json && sed -n '1,280p' runs/adult/feature_spec.json && sed -n '1,320p' runs/adult/eda/eda_notes.md && sed -n '1,320p' runs/adult/profile.md" in /Users/bernie/Documents/SJSU Classes/255 - Datamining/agentic-ds-skills
+ succeeded in 0ms:
+{
+  "business_question": "Given US Census demographic and employment attributes (age, workclass, education, marital status, occupation, relationship, hours worked per week, capital gains/losses, and native country), estimate the probability that an individual's annual income exceeds $50K (class == '>50K') to support income-tier ranking and targeted outreach.",
+  "primary_metric": "roc_auc",
+  "secondary_metrics": [
+    "average_precision",
+    "f1",
+    "brier"
+  ],
+  "test_size": 0.2,
+  "seed": 42,
+  "threshold_objective": "f1",
+  "rationale": "The Adult / Census Income task (48,842 rows) is a moderately imbalanced binary classification problem (historically ~24% >50K, below the 30% threshold), so accuracy is inappropriate because a majority-class baseline already scores high. roc_auc is chosen as the primary metric because it evaluates threshold-independent ranking and discrimination across all operating points, which fits income-tier stratification and triage. Secondary metrics cover complementary aspects: average_precision captures precision-recall performance on the minority >50K class, f1 evaluates hard-decision quality at the operating threshold, and brier assesses probability calibration so predicted probabilities are trustworthy. A 20% holdout split (test_size=0.2, ~9,768 rows) provides ample statistical precision for final evaluation while retaining ~39,074 rows for training and cross-validation. threshold_objective='f1' balances false positives (targeting <=50K individuals as >50K) and false negatives (missing true >50K earners) directly on the positive class."
+}
+{
+  "numeric": [
+    "age",
+    "education-num",
+    "hours-per-week",
+    "employment_info_missing",
+    "log1p_capital_gain",
+    "log1p_capital_loss",
+    "has_capital_gain",
+    "has_capital_loss",
+    "capital_gain_topcoded",
+    "has_bachelors_plus",
+    "is_married_spouse_present"
+  ],
+  "categorical": [
+    "workclass",
+    "marital-status",
+    "occupation",
+    "relationship",
+    "race",
+    "sex",
+    "native-country",
+    "age_band",
+    "work_hours_band"
+  ],
+  "min_frequency": 50,
+  "notes": "Raw age, education-num, and hours-per-week retain core continuous signal. Fixed age_band and work_hours_band categories capture the observed nonlinear mid-career and work-schedule effects without learning cutoffs from validation rows. employment_info_missing preserves the informative, nearly shared workclass/occupation missingness pattern. log1p_capital_gain and log1p_capital_loss reduce extreme skew while has_capital_gain, has_capital_loss, and capital_gain_topcoded preserve the meaningful zero/nonzero and Census top-code regimes. has_bachelors_plus represents the fixed bachelor's-or-higher threshold, and is_married_spouse_present pools the two spouse-present statuses, including the rare Armed Forces status. Workclass, marital-status, occupation, relationship, race, sex, and native-country retain benchmark categorical signal; rare levels are pooled inside each fitted pipeline fold with min_frequency=50. fnlwgt is excluded by the leakage decision, education is omitted because it duplicates education-num, and no interactions are created from sensitive sex or race attributes. Numeric median imputation with missing indicators, scaling, categorical missing-value handling, and one-hot vocabulary learning are all performed by the toolkit pipeline inside cross-validation."
+}
+# Train-Only EDA Notes (`runs/adult/`)
+
+All statistics and figures below are computed strictly on the training split (`runs/adult/data/train.csv`, $n = 39{,}032$ rows; `eda/eda_summary.json` and `eda/*.png`). No holdout data was accessed. Note that `fnlwgt` is already marked `drop` in `leakage_decision.json` (post-collection Census sampling weight) and also shows near-zero correlation with the target ($r = -0.0057$, `numeric_by_target.png`).
+
+---
+
+## Target
+
+- **Moderate class imbalance**: `class == ">50K"` occurs in $9{,}345 / 39{,}032$ training rows (**23.94%** positive rate; 3.18:1 negative-to-positive ratio, `eda_summary.json`). **Recommendation**: Avoid accuracy as a selection criterion; optimize and select models on `roc_auc` (primary) and `average_precision` (secondary), and tune the decision threshold inside cross-validation for `f1` (per `contract.json`) rather than defaulting to $0.5$.
+- **Calibration and threshold sensitivity**: Because the base rate is 23.94%, uncalibrated or class-weighted models can distort predicted probabilities and degrade `brier` score even when ranking improves. **Recommendation**: Keep native class priors by default (or compare `class_weight="balanced"` only via CV `roc_auc`/`brier`), and evaluate probability calibration (`brier`) alongside threshold-tuned `f1`.
+
+---
+
+## Missingness
+
+Only 3 of 14 features have missing values (`missingness.png`, `eda_summary.json`):
+
+- **`workclass` (5.72% missing, $n = 2{,}233$)**: Missingness is strongly **informative (MNAR)** — the `>50K` rate is **9.45%** when `workclass` is missing versus **24.82%** when present (a $-15.4$ percentage-point gap). **Recommendation**: Do not mode-impute to `"Private"` without preserving missingness; impute missing values to an explicit `"Missing"` category inside the `Pipeline` (or add a stateless `workclass_missing` indicator flag).
+- **`occupation` (5.74% missing, $n = 2{,}241$)**: Missingness is almost identical to `workclass` — all $2{,}233$ rows missing `workclass` are also missing `occupation`, and the remaining $8$ rows missing `occupation` have `workclass == "Never-worked"` (0.0% `>50K`). Overall `>50K` rate when `occupation` is missing is **9.42%** vs. **24.83%** when present. **Recommendation**: Impute missing `occupation` to an explicit `"Missing"` category inside the `Pipeline`, and derive a single stateless `employment_info_missing` flag (`workclass.isna() | occupation.isna()`) rather than two redundant missingness indicators.
+- **`native-country` (1.73% missing, $n = 674$)**: Missingness is weakly informative — the `>50K` rate is **25.07%** when missing versus **23.92%** when present (and **24.45%** for `"United-States"`). **Recommendation**: Impute missing `native-country` to an explicit `"Missing"` category inside the `Pipeline` (rather than merging with `"United-States"`) so models can separate unknown origin cleanly without leaking train-set modes outside the pipeline.
+- **All other 11 features (0.0% missing)**: `age`, `education`, `education-num`, `marital-status`, `relationship`, `race`, `sex`, `capital-gain`, `capital-loss`, `hours-per-week` (and dropped `fnlwgt`) have zero missing values in train. **Recommendation**: Still configure safe in-pipeline imputation (`SimpleImputer(strategy="median")` for numeric, `SimpleImputer(strategy="constant", fill_value="Missing")` for categorical) to guard against unseen nulls at inference time.
+
+---
+
+## Numeric
+
+- **`education-num` (strongest linear numeric separator, $r = +0.334$, `numeric_by_target.png`)**: Mean is $9.59$ for `<=50K` vs. $11.60$ for `>50K` (range $1$–$16$, skew $-0.32$), with a steep jump in positive rate at Bachelors (`13`, 41.2%), Masters (`14`, 55.2%), and Prof-school/Doctorate (`15`–`16`, 74.1%). **Recommendation**: Retain `education-num` as a numeric feature (preferring it over the redundant `education` string column) and add a stateless `has_bachelors_plus` (`education-num >= 13`) indicator for linear models.
+- **`age` (strong non-linear separation, $r = +0.231$, `numeric_by_target.png`)**: Mean is $36.87$ for `<=50K` vs. $44.28$ for `>50K` (min $17$, median $37$, max $90$, skew $+0.55$). The positive rate is **inverted-U shaped**: 1.95% for age $\le 25$ ($n=7{,}685$), 18.52% for $26$–$35$ ($n=10{,}167$), 34.71% for $36$–$45$ ($n=9{,}538$), peaking at **39.13%** for $46$–$55$ ($n=6{,}649$), then declining to 31.18% for $56$–$65$ ($n=3{,}576$) and 20.04% for $>65$ ($n=1{,}417$). **Recommendation**: Keep raw `age` and add fixed domain age-bracket bins or a quadratic/spline term inside the `Pipeline` so linear models capture the mid-career peak and post-55 decline.
+- **`hours-per-week` ($r = +0.228$, spike at 40 and top-coded at 99, `numeric_by_target.png`)**: Mean is $38.83$ for `<=50K` vs. $45.46$ for `>50K` (median $40$, 46.8% of all rows equal exactly $40$, $n=112$ at the top-coded cap of $99$). Positive rate rises sharply from 6.66% ($<30$ hrs) and 12.41% ($30$–$39$ hrs) to 21.22% ($40$ hrs), 35.01% ($41$–$49$ hrs), and **44.64%** ($50$–$59$ hrs), before slightly dipping to 39.92% ($\ge 60$ hrs). **Recommendation**: Keep raw `hours-per-week` and add stateless work-schedule features (e.g., `is_overtime = (hours-per-week > 40)`, `is_part_time = (hours-per-week < 35)`, or fixed bins) to expose the sharp step change around 40 hours/week.
+- **`capital-gain` ($r = +0.223$, extreme zero-inflation and right skew, `numeric_by_target.png`)**: **91.78%** of rows are $0$ (skew $+11.79$, p95 $= 5{,}013$, p99 $= 15{,}024$, max $= 99{,}999$). Having any capital gain (`capital-gain > 0`, $n=3{,}210$, 8.22%) triples the positive rate from **20.53%** to **61.96%**. Furthermore, `capital-gain == 99999` ($n=202$) is a Census top-code with a **100.0%** `>50K` rate (the next highest value is $41{,}310$). **Recommendation**: Apply stateless `np.log1p(capital-gain)` alongside explicit stateless binary flags `has_capital_gain` (`capital-gain > 0`) and `capital_gain_topcoded` (`capital-gain >= 99999`).
+- **`capital-loss` ($r = +0.153$, extreme zero-inflation and right skew, `numeric_by_target.png`)**: **95.24%** of rows are $0$ (skew $+4.51$, p99 $= 2{,}001$, max $= 4{,}356$). Having any capital loss (`capital-loss > 0`, $n=1{,}856$, 4.76%) more than doubles the positive rate from **22.60%** to **50.92%**. Notably, `capital-gain > 0` and `capital-loss > 0` are **100% mutually exclusive** ($0$ rows have both $>0$). **Recommendation**: Apply stateless `np.log1p(capital-loss)`, add `has_capital_loss` (`capital-loss > 0`), and optionally a stateless signed log net-capital feature `np.sign(cg - cl) * np.log1p(np.abs(cg - cl))` while keeping separate gain/loss indicators (since both positive gain and positive loss correlate positively with `>50K`).
+- **Low inter-feature numeric collinearity (`correlations.png`)**: Pairwise correlations among the retained numeric features (`age`, `education-num`, `capital-gain`, `capital-loss`, `hours-per-week`) are all mild ($|r| < 0.20$). **Recommendation**: Retain all 5 non-leaky numeric features without PCA or variance-inflation pruning.
+
+---
+
+## Categorical
+
+- **`marital-status` (largest binary-like target-rate split, `categorical_target_rates.png`)**: Target rate jumps from 4.5%–10.1% across all non-married-present categories (`Never-married` 4.5%, `Separated` 6.3%, `Widowed` 8.9%, `Married-spouse-absent` 9.0%, `Divorced` 10.1%; combined 6.40%, $n=21{,}148$) to **44.7%** for `Married-civ-spouse` ($n=17{,}856$) and **35.7%** for `Married-AF-spouse` ($n=28$, rare). **Recommendation**: Add a stateless `is_married_spouse_present` indicator (`marital-status.isin(["Married-civ-spouse", "Married-AF-spouse"])`) and group rare levels via `OneHotEncoder(min_frequency=30)` inside the `Pipeline`.
+- **`relationship` (huge target-rate spread: 1.5% to 47.4%, `categorical_target_rates.png`)**: `Wife` (47.4%, $n=1{,}873$) and `Husband` (44.9%, $n=15{,}726$) contrast sharply with `Not-in-family` (10.3%, $n=10{,}039$), `Unmarried` (5.7%, $n=4{,}119$), `Other-relative` (3.4%, $n=1{,}200$), and `Own-child` (1.5%, $n=6{,}075$). All 6 levels have $n \ge 1{,}200$. **Recommendation**: Retain `relationship` (it separates `Own-child` 1.5% from `Not-in-family` 10.3% within non-married individuals) and one-hot encode directly inside the `Pipeline`.
+- **`occupation` (14 levels, wide spread 1.1% to 48.1%, one rare level, `categorical_target_rates.png`)**: High earners concentrate in `Exec-managerial` (48.1%, $n=4{,}901$) and `Prof-specialty` (45.2%, $n=4{,}913$), versus `Priv-house-serv` (1.1%, $n=184$) and `Other-service` (4.2%, $n=3{,}919$). `Armed-Forces` has only $n=12$ rows (41.7%). **Recommendation**: One-hot encode `occupation` inside the `Pipeline` with `min_frequency=30` (or `min_frequency=0.001`) so `Armed-Forces` and any unseen categories are handled cleanly without overfitting.
+- **`workclass` (8 non-null levels, spread 0.0% to 54.7%, two rare levels, `categorical_target_rates.png`)**: `Self-emp-inc` (54.7%, $n=1{,}330$) and `Federal-gov` (39.4%, $n=1{,}137$) sit well above `Private` (21.9%, $n=27{,}088$). Two levels are very rare: `Without-pay` ($n=20$, 10.0%) and `Never-worked` ($n=8$, 0.0%). **Recommendation**: One-hot encode `workclass` (with explicit `"Missing"` imputation) using `min_frequency=30` inside the `Pipeline` to pool `Without-pay` and `Never-worked` into an infrequent bucket.
+- **`native-country` (high cardinality: 41 non-null levels, heavy US dominance, `eda_summary.json`)**: `United-States` accounts for **89.69%** of training rows ($n=35{,}006$, 24.45% positive rate) vs. **18.44%** across all non-US non-null countries combined. Individual countries vary widely (e.g., `Mexico` $n=759$ at 5.1%, `El-Salvador` $n=125$ at 5.6% vs. `Canada` $n=145$ at 33.1%, `India` $n=119$ at 42.9%), but **17 of 41 levels have $n < 50$** (and 7 have $n < 20$, down to `Holand-Netherlands` with $n=1$). **Recommendation**: Add a stateless `is_us_native` flag (`native-country == "United-States"`) and encode `native-country` with `OneHotEncoder(min_frequency=50, handle_unknown="infrequent_if_exist")` inside the `Pipeline` to prevent high-variance dummies on tiny country counts.
+
+---
+
+## Redundancy
+
+- **`education` vs. `education-num` (exact 1-to-1 bijection)**: Training data has 16 unique `education` labels, 16 unique `education-num` values, and exactly **16 unique `(education, education-num)` pairs**. Target rates in `categorical_target_rates.png` increase nearly monotonically with `education-num` (from `Preschool` 1.6% to `Prof-school`/`Doctorate` 74.1%). **Recommendation**: Drop `education` and keep `education-num` (plus optional non-linear/threshold features from `education-num`), eliminating 15 redundant one-hot columns with zero information loss.
+- **`marital-status` vs. `relationship` (partial structural overlap)**: 100% of `Husband` ($n=15{,}726$) and `Wife` ($n=1{,}873$) rows have `marital-status` in `{Married-civ-spouse, Married-AF-spouse}` ($17{,}599 / 17{,}884 = 98.4\%$ of married-present rows). However, among non-married rows, `relationship` still distinguishes `Own-child` (1.5%) from `Not-in-family` (10.3%), while `marital-status` distinguishes `Never-married` (4.5%) from `Divorced` (10.1%). **Recommendation**: Keep both columns for tree models and regularized linear models (do not drop either blindly), and verify via CV ablation whether keeping both improves `roc_auc` over keeping one.
+- **`workclass` missingness vs. `occupation` missingness (99.6% overlap)**: All $2{,}233$ rows with missing `workclass` also have missing `occupation` (the only 8 non-overlapping rows are `workclass == "Never-worked"`). **Recommendation**: Use a single shared stateless missingness indicator (`employment_info_missing`) instead of two nearly identical missingness flags.
+- **`fnlwgt` (already dropped by leakage audit)**: Confirmed non-predictive ($r = -0.0057$) and excluded per `leakage_decision.json`. **Recommendation**: Drop `fnlwgt` at the start of feature engineering.
+
+---
+
+## Fairness / Sensitive Attributes
+
+- **`sex` (Male: 30.3% `>50K`, $n=26{,}088$; Female: 11.1% `>50K`, $n=12{,}944$; `categorical_target_rates.png`)**: A 19.2 percentage-point disparity exists in the historical 1994 Census labels. Moreover, `relationship` strongly proxies `sex` (`Husband` is 99.99% Male, $15{,}725/15{,}726$; `Wife` is 99.89% Female, $1{,}871/1{,}873$). **Recommendation**: Retain `sex` in the modeling feature set to align with the standard Adult benchmark and `contract.json` (which scopes the task to US Census demographic/employment income-tier ranking), **do not** engineer interaction terms involving `sex`, and require post-modeling fairness auditing (TPR, FPR, selection rate, and calibration by `sex`) before any real-world deployment.
+- **`race` (`White` 25.4% and `Asian-Pac-Islander` 26.1% vs. `Black` 12.2%, `Amer-Indian-Eskimo` 12.2%, `Other` 12.1%; `categorical_target_rates.png`)**: A ~13–14 percentage-point label disparity exists across racial groups. **Recommendation**: Retain `race` as a raw feature for benchmark comparability (matching `contract.json`), avoid creating `race`-based interaction features, and mandate subgroup performance/calibration reporting across `race` during model evaluation.
+- **`age` and `native-country` (protected demographic attributes in many jurisdictions)**: Both show large target-rate variation (`age <= 25` at 1.95% vs. `46`–`55` at 39.13%; `Mexico` at 5.1% vs. `United-States` at 24.4%). **Recommendation**: Retain both as core Census features per `contract.json`, document them as sensitive attributes in the model card, and include age-group and origin-group slicing in error analysis.
+
+---
+
+## Hand-off to Feature Engineer
+
+All ideas below are **stateless** (computed row-by-row with fixed constants, requiring no fitted statistics outside the `Pipeline`) or use standard in-pipeline sklearn transformers:
+
+1. **Drop `fnlwgt` and `education`**: Drop `fnlwgt` per `leakage_decision.json` ($r = -0.0057$) and drop `education` because it is a 1-to-1 bijection with `education-num` (16/16 unique pairs).
+2. **Preserve informative missingness**: Add a single stateless binary flag `employment_info_missing = workclass.isna() | occupation.isna()` (captures the 9.4% vs. 24.8% `>50K` rate gap), and impute missing categoricals (`workclass`, `occupation`, `native-country`) to `"Missing"` inside the `Pipeline`.
+3. **Transform zero-inflated capital features**: Add stateless `log1p_capital_gain = np.log1p(capital-gain)`, `log1p_capital_loss = np.log1p(capital-loss)`, `has_capital_gain = (capital-gain > 0)`, `has_capital_loss = (capital-loss > 0)`, and `capital_gain_topcoded = (capital-gain >= 99999)` (100% positive rate, $n=202$). Optionally test `signed_log_net_capital = np.sign(cg - cl) * np.log1p(np.abs(cg - cl))` via CV ablation.
+4. **Capture non-linear `age` and `hours-per-week` effects**: Add stateless indicators/buckets — `age_band` with fixed domain edges `[0, 25, 35, 45, 55, 65, 120]` (captures the inverted-U peak of 39.1% at 46–55) and `work_hours_band` with fixed edges `[0, 34, 40, 49, 120]` (or `is_overtime = hours-per-week > 40`, `is_part_time = hours-per-week < 35`) to expose the 40-hour step jump.
+5. **High-signal stateless domain interactions (non-sensitive)**:
+   - `is_married_spouse_present = marital-status.isin(["Married-civ-spouse", "Married-AF-spouse"])` (44.7% vs. 6.4% `>50K`).
+   - `married_x_education_num = is_married_spouse_present.astype(int) * education-num` (train `>50K` rate jumps from 3.2% for unmarried + `education-num < 13` to **72.0%** for married + `education-num >= 13`).
+   - `has_bachelors_plus = (education-num >= 13)` and `edu_x_hours = education-num * hours-per-week` (test via CV ablation, especially helpful for linear/logistic baselines).
+6. **Handle rare and high-cardinality categories inside the `Pipeline`**: Add stateless `is_us_native = (native-country == "United-States")` and configure `OneHotEncoder(min_frequency=30, handle_unknown="infrequent_if_exist")` (or `min_frequency=50` specifically for `native-country`) inside the `ColumnTransformer` so rare levels (`Never-worked`, `Without-pay`, `Armed-Forces`, `Married-AF-spouse`, and 17+ rare countries) do not create high-variance indicator columns.
+# Data profile (train split only)
+
+Rows: 39032  |  Features: 14  |  Positive rate: 0.239
+
+| column | kind | missing % | n_unique | unique ratio |
+|---|---|---:|---:|---:|
+| age | numeric | 0.0 | 74 | 0.0019 |
+| workclass | categorical | 5.72 | 8 | 0.0002 |
+| fnlwgt | numeric | 0.0 | 24685 | 0.6324 |
+| education | categorical | 0.0 | 16 | 0.0004 |
+| education-num | numeric | 0.0 | 16 | 0.0004 |
+| marital-status | categorical | 0.0 | 7 | 0.0002 |
+| occupation | categorical | 5.74 | 14 | 0.0004 |
+| relationship | categorical | 0.0 | 6 | 0.0002 |
+| race | categorical | 0.0 | 5 | 0.0001 |
+| sex | categorical | 0.0 | 2 | 0.0001 |
+| capital-gain | numeric | 0.0 | 122 | 0.0031 |
+| capital-loss | numeric | 0.0 | 98 | 0.0025 |
+| hours-per-week | numeric | 0.0 | 94 | 0.0024 |
+| native-country | categorical | 1.73 | 41 | 0.0011 |
+
+codex
+The evidence supports two genuinely different candidates: regularized logistic regression as the simpler, naturally interpretable/calibration-friendly reference, and histogram gradient boosting for the documented nonlinear age, hours, and capital effects. I’m keeping each grid below the 12-configuration cap and including balanced logistic variants only as a CV-tested option because they may harm probability calibration.
+apply patch
+patch: completed
+/Users/bernie/Documents/SJSU Classes/255 - Datamining/agentic-ds-skills/runs/adult/model_plan.json
+diff --git a/runs/adult/model_plan.json b/runs/adult/model_plan.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..6774ed4d7163340c571ddd6517d89fb969c8432d
+--- /dev/null
++++ b/runs/adult/model_plan.json
+@@ -0,0 +1,20 @@
++{
++  "candidates": [
++    {
++      "name": "logreg",
++      "grid": {
++        "C": [0.1, 1.0, 10.0],
++        "class_weight": [null, "balanced"]
++      }
++    },
++    {
++      "name": "hist_gb",
++      "grid": {
++        "learning_rate": [0.05, 0.1],
++        "max_leaf_nodes": [15, 31],
++        "l2_regularization": [0.0, 1.0]
++      }
++    }
++  ],
++  "rationale": "Use a regularized logistic regression as the simpler linear reference and histogram gradient boosting as a complementary non-linear candidate for the documented inverted-U age effect, hours-per-week thresholds, and zero-inflated capital signals. The logistic grid has 6 configurations and tests native class priors against balanced weighting because weighting may improve minority ranking or threshold performance but can worsen Brier score and log loss. The boosting grid has 8 configurations, varying learning rate, tree complexity, and regularization while remaining deliberately small. Selection should use nested-CV ROC-AUC mean plus fold standard deviation, apply the one-standard-error rule in favor of logistic regression when warranted, and reject candidates with unstable folds or calibration red flags across Brier score and log loss."
++}
+
+diff --git a/runs/adult/model_plan.json b/runs/adult/model_plan.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..6774ed4d7163340c571ddd6517d89fb969c8432d
+--- /dev/null
++++ b/runs/adult/model_plan.json
+@@ -0,0 +1,20 @@
++{
++  "candidates": [
++    {
++      "name": "logreg",
++      "grid": {
++        "C": [0.1, 1.0, 10.0],
++        "class_weight": [null, "balanced"]
++      }
++    },
++    {
++      "name": "hist_gb",
++      "grid": {
++        "learning_rate": [0.05, 0.1],
++        "max_leaf_nodes": [15, 31],
++        "l2_regularization": [0.0, 1.0]
++      }
++    }
++  ],
++  "rationale": "Use a regularized logistic regression as the simpler linear reference and histogram gradient boosting as a complementary non-linear candidate for the documented inverted-U age effect, hours-per-week thresholds, and zero-inflated capital signals. The logistic grid has 6 configurations and tests native class priors against balanced weighting because weighting may improve minority ranking or threshold performance but can worsen Brier score and log loss. The boosting grid has 8 configurations, varying learning rate, tree complexity, and regularization while remaining deliberately small. Selection should use nested-CV ROC-AUC mean plus fold standard deviation, apply the one-standard-error rule in favor of logistic regression when warranted, and reject candidates with unstable folds or calibration red flags across Brier score and log loss."
++}
+
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/zsh -lc '.venv/bin/python -m dsk validate model_plan --run runs/adult' in /Users/bernie/Documents/SJSU Classes/255 - Datamining/agentic-ds-skills
+ succeeded in 21573ms:
+/Users/bernie/.matplotlib is not a writable directory
+Matplotlib created a temporary cache directory at /var/folders/6j/wswj7f1d07ndd6vk2ckssn240000gn/T/matplotlib-fswtus22 because there was an issue with the default path (/Users/bernie/.matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+
+Fontconfig error: No writable cache directories
+	/opt/homebrew/var/cache/fontconfig
+	/Users/bernie/.cache/fontconfig
+	/Users/bernie/.fontconfig
+Matplotlib is building the font cache; this may take a moment.
+{
+  "candidates": [
+    {
+      "name": "logreg",
+      "grid": {
+        "C": [
+          0.1,
+          1.0,
+          10.0
+        ],
+        "class_weight": [
+          null,
+          "balanced"
+        ]
+      }
+    },
+    {
+      "name": "hist_gb",
+      "grid": {
+        "learning_rate": [
+          0.05,
+          0.1
+        ],
+        "max_leaf_nodes": [
+          15,
+          31
+        ],
+        "l2_regularization": [
+          0.0,
+          1.0
+        ]
+      }
+    }
+  ],
+  "rationale": "Use a regularized logistic regression as the simpler linear reference and histogram gradient boosting as a complementary non-linear candidate for the documented inverted-U age effect, hours-per-week thresholds, and zero-inflated capital signals. The logistic grid has 6 configurations and tests native class priors against balanced weighting because weighting may improve minority ranking or threshold performance but can worsen Brier score and log loss. The boosting grid has 8 configurations, varying learning rate, tree complexity, and regularization while remaining deliberately small. Selection should use nested-CV ROC-AUC mean plus fold standard deviation, apply the one-standard-error rule in favor of logistic regression when warranted, and reject candidates with unstable folds or calibration red flags across Brier score and log loss."
+}
+
+diff --git a/runs/adult/model_plan.json b/runs/adult/model_plan.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..6774ed4d7163340c571ddd6517d89fb969c8432d
+--- /dev/null
++++ b/runs/adult/model_plan.json
+@@ -0,0 +1,20 @@
++{
++  "candidates": [
++    {
++      "name": "logreg",
++      "grid": {
++        "C": [0.1, 1.0, 10.0],
++        "class_weight": [null, "balanced"]
++      }
++    },
++    {
++      "name": "hist_gb",
++      "grid": {
++        "learning_rate": [0.05, 0.1],
++        "max_leaf_nodes": [15, 31],
++        "l2_regularization": [0.0, 1.0]
++      }
++    }
++  ],
++  "rationale": "Use a regularized logistic regression as the simpler linear reference and histogram gradient boosting as a complementary non-linear candidate for the documented inverted-U age effect, hours-per-week thresholds, and zero-inflated capital signals. The logistic grid has 6 configurations and tests native class priors against balanced weighting because weighting may improve minority ranking or threshold performance but can worsen Brier score and log loss. The boosting grid has 8 configurations, varying learning rate, tree complexity, and regularization while remaining deliberately small. Selection should use nested-CV ROC-AUC mean plus fold standard deviation, apply the one-standard-error rule in favor of logistic regression when warranted, and reject candidates with unstable folds or calibration red flags across Brier score and log loss."
++}
+
+codex
+DONE: Validated a compact 6-config logistic regression and 8-config histogram gradient boosting model plan.
+diff --git a/runs/adult/model_plan.json b/runs/adult/model_plan.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..6774ed4d7163340c571ddd6517d89fb969c8432d
+--- /dev/null
++++ b/runs/adult/model_plan.json
+@@ -0,0 +1,20 @@
++{
++  "candidates": [
++    {
++      "name": "logreg",
++      "grid": {
++        "C": [0.1, 1.0, 10.0],
++        "class_weight": [null, "balanced"]
++      }
++    },
++    {
++      "name": "hist_gb",
++      "grid": {
++        "learning_rate": [0.05, 0.1],
++        "max_leaf_nodes": [15, 31],
++        "l2_regularization": [0.0, 1.0]
++      }
++    }
++  ],
++  "rationale": "Use a regularized logistic regression as the simpler linear reference and histogram gradient boosting as a complementary non-linear candidate for the documented inverted-U age effect, hours-per-week thresholds, and zero-inflated capital signals. The logistic grid has 6 configurations and tests native class priors against balanced weighting because weighting may improve minority ranking or threshold performance but can worsen Brier score and log loss. The boosting grid has 8 configurations, varying learning rate, tree complexity, and regularization while remaining deliberately small. Selection should use nested-CV ROC-AUC mean plus fold standard deviation, apply the one-standard-error rule in favor of logistic regression when warranted, and reject candidates with unstable folds or calibration red flags across Brier score and log loss."
++}
+
+tokens used
+23,009

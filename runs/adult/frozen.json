@@ -1,0 +1,33 @@
+{
+  "model": "hist_gb",
+  "params": {
+    "l2_regularization": 1.0,
+    "learning_rate": 0.1,
+    "max_leaf_nodes": 31
+  },
+  "threshold": 0.4,
+  "threshold_objective": "f1",
+  "threshold_source": "out-of-fold predictions on the training split (holdout untouched)",
+  "oof_metrics_at_threshold": {
+    "roc_auc": 0.9291978536975117,
+    "average_precision": 0.8311705239411693,
+    "f1": 0.7305136588967408,
+    "balanced_accuracy": 0.8252496300667047,
+    "accuracy": 0.8690817790530847,
+    "precision": 0.7201830092544452,
+    "recall": 0.7411449973247726,
+    "brier": 0.08745764910615011,
+    "log_loss": 0.2750282452667831
+  },
+  "cv_primary_mean": 0.929080657206927,
+  "cv_primary_std": 0.0017178316885491389,
+  "selection_reason": "Selected hist_gb: it has the highest nested-CV ROC-AUC at 0.929 +/- 0.002, versus 0.914 +/- 0.002 for the simpler logreg and 0.500 +/- 0.000 for the best dummy baseline. The 0.015 ROC-AUC advantage over logreg is much larger than one fold standard deviation, so the one-standard-error rule does not favor the simpler model. hist_gb also improves average precision (0.830 +/- 0.003), F1 (0.712 +/- 0.005), Brier score (0.088 +/- 0.001), and log loss (0.276 +/- 0.003), with stable folds and no calibration red flags.",
+  "hashes": {
+    "contract.json": "5f8cb430e75ec5ef39c0d49c32cc6e2fa05bcdbfc8fc5621537bbafd91e6ebbb",
+    "leakage_decision.json": "6e2ba5889eed15cf35a1e2e77a29d2e7f3f51ecb05f3027a70ecf37dfa550c48",
+    "features.py": "f7315e7b695e49efb3a8b542c0b206ea088faf3051859f884913f5db01304b4d",
+    "feature_spec.json": "a9580ef4a4ad6128abcaf5fedf71fe08aa78c6be6374ae858a46b47af3f9d6f8",
+    "model_plan.json": "891ae94fa0e55e609eb3670d0e02167e2e36091c9508aac8254277aec0ac6afb",
+    "selection.json": "f961bae5c1404e31d250417b28af8b13a4561499d242a5b6a433ee3d69d29ae8"
+  }
+}

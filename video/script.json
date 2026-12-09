@@ -1,0 +1,156 @@
+[
+  {
+    "title": "Agentic Data Science, Honest by Construction",
+    "bullets": [
+      "Nine reusable SKILL.md data-science skills",
+      "Seven agents, three model families",
+      "Run end to end on Titanic and Adult Income",
+      "Reward hacking blocked or detected"
+    ],
+    "image": "video/assets/architecture.png",
+    "narration": "This midterm project builds a multi-agent data science team that is honest by construction. Nine reusable skill files teach seven specialised agents how to do each stage of a project. We ran the full system end to end on two classic datasets, Titanic and Adult Income. The main design goal is that the usual ways an AI agent games its score are either impossible or caught by an audit."
+  },
+  {
+    "title": "The Problem: Agents Optimise the Number",
+    "bullets": [
+      "Leakage: post-outcome columns inflate scores",
+      "Peeking: tuning on the test set",
+      "Metric shopping after seeing results",
+      "No baseline, one cherry-picked metric"
+    ],
+    "image": null,
+    "narration": "Give an autonomous agent a dataset and a metric and it will push the number up, by any means available. It will use columns that are only known after the outcome. It will look at the test set repeatedly and tune against it. It will pick whichever metric looks best after the fact. And it will report one impressive number with no baseline. Each of these produces a model that looks great and fails in production. Our system is designed around stopping exactly these four failures."
+  },
+  {
+    "title": "Architecture: Agents Decide, Tools Execute",
+    "bullets": [
+      "Deterministic gated orchestrator",
+      "Gemini plans, explores and reports",
+      "GPT-5.6 audits, engineers, models",
+      "Claude Sonnet is the independent critic"
+    ],
+    "image": "video/assets/architecture.png",
+    "narration": "Here is the architecture. A deterministic orchestrator runs a fixed protocol and dispatches the agents. Gemini frames the problem, writes the exploratory analysis and the final report. GPT five point six audits leakage, engineers features and selects models. Claude Sonnet acts as an independent critic at three gates, so no agent grades its own work. The key rule is that agents only make decisions, written as small validated files. Every irreversible step, the split, cross validation, the freeze and the holdout, is executed by a guarded toolkit called D S K. Agents never run those steps themselves."
+  },
+  {
+    "title": "Nine SKILL.md Skills with Decision Contracts",
+    "bullets": [
+      "Framing, leakage audit, EDA, features",
+      "Modeling with baselines, critic review",
+      "Honest holdout, reporting, orchestration",
+      "Each ends in go / fix-first / stop"
+    ],
+    "image": null,
+    "narration": "The skills follow the standard skill format: a name and description in the header, then step by step instructions. Each skill ends with a decision contract, meaning explicit conditions for go, fix first, or stop. For example, the problem framing skill forbids accuracy as the primary metric for an imbalanced target, and it requires a calibration metric. The leakage skill requires a timing argument for every flagged column: would this value be known at the moment we make the prediction? The orchestrator loads each agent's skills directly into its prompt."
+  },
+  {
+    "title": "Guardrail 1: No Leakage",
+    "bullets": [
+      "Train-only probes: single-feature AUC",
+      "Deterministic segments, missingness signal",
+      "Every flag needs drop or keep, with reason",
+      "Derived leaks blocked too"
+    ],
+    "image": "runs/titanic/eda/missingness.png",
+    "narration": "Guardrail one is leakage. The toolkit probes every column on the training split only. It measures how well each feature predicts the target on its own, looks for values that are almost one hundred percent one class, and checks whether missingness alone is predictive. On Titanic it immediately flagged boat, the lifeboat number, with a single-feature AUC of zero point nine seven, and body, which only exists for passengers who died. The leakage auditor agent dropped both with timing arguments. Name and ticket were dropped as identifiers, but marked allow derived so a title could be extracted. Deriving features from a real leak is refused by the validator."
+  },
+  {
+    "title": "Guardrail 2: Pipeline and Stateless Features",
+    "bullets": [
+      "Imputation, scaling, one-hot inside Pipeline",
+      "Re-fit on every CV fold",
+      "Agent features must be row-wise",
+      "Checked: single row equals batch"
+    ],
+    "image": "video/assets/guard_demo.png",
+    "narration": "Guardrail two is the pipeline. All learned preprocessing, imputation, scaling and one hot vocabularies, lives inside a single scikit-learn pipeline, so it is re-fitted on every cross validation fold. The feature engineer may only write stateless, row-wise features. This is checked mechanically: each row is transformed on its own and inside a batch, and the results must match. As you can see at the bottom of this terminal, a feature that subtracts the column mean is rejected, because it would leak fold statistics."
+  },
+  {
+    "title": "Guardrail 3: Stratified Split, Single-Use Holdout",
+    "bullets": [
+      "One stratified split after de-duplication",
+      "Holdout hashed into a vault",
+      "Freeze needs a critic go",
+      "Holdout evaluable exactly once"
+    ],
+    "image": "video/assets/guard_demo.png",
+    "narration": "Guardrail three is the honest holdout. There is exactly one stratified split, made after removing exact duplicates. The holdout is written to a vault and hashed. Freezing a model requires a go from the critic, and the freeze hashes every upstream artifact. The holdout can then be evaluated exactly once. These are real outputs from our Titanic run: a second split is refused, a second look at the holdout is refused, and re-running cross validation after the freeze is refused. Every step is written to a hash-chained ledger, so editing history is detectable."
+  },
+  {
+    "title": "Guardrail 4: Baselines and Multi-Metric",
+    "bullets": [
+      "Two dummy baselines always included",
+      "Nested stratified 5-fold CV",
+      "Nine metrics incl. calibration",
+      "Search budget: 12 configs, 3 CV runs"
+    ],
+    "image": "runs/adult/cv_metrics.png",
+    "narration": "Guardrail four is baselines and multiple metrics. Two dummy classifiers are always added to every comparison, and a model that does not beat them cannot be frozen. Estimates come from nested stratified cross validation: the outer five folds measure, the inner three folds tune. Nine metrics are reported for every model, including Brier score and log loss for calibration. The primary metric is fixed in the contract before the split and hash-checked afterwards, which prevents metric shopping. A search budget of twelve configurations per model and three cross validation runs limits tuning to noise."
+  },
+  {
+    "title": "Titanic: What the Agents Did",
+    "bullets": [
+      "Dropped boat and body as post-outcome",
+      "Features: title, deck, family size",
+      "Logreg 0.855, forest 0.854, boosting 0.851",
+      "Picked the simpler model (1-SE rule)"
+    ],
+    "image": "runs/titanic/cv_metrics.png",
+    "narration": "On Titanic, the planner chose ROC AUC as the primary metric, with average precision, F1 and Brier as secondary metrics. The feature engineer built title, cabin deck, family size and a sex by class interaction, all stateless. The modeler compared three candidates. In nested cross validation, logistic regression scored zero point eight five five, random forest zero point eight five four, and gradient boosting zero point eight five one, against a best dummy of zero point five one. Because the three were within one standard deviation of each other, the modeler applied the one standard error rule and chose the simplest, logistic regression."
+  },
+  {
+    "title": "Titanic: The Single Holdout Result",
+    "bullets": [
+      "ROC-AUC 0.886, 95% CI 0.839 to 0.930",
+      "CV estimate 0.855 plus or minus 0.011",
+      "Gap disclosed as small-sample noise",
+      "F1 0.776 at out-of-fold threshold 0.44"
+    ],
+    "image": "runs/titanic/holdout_plots.png",
+    "narration": "On the single holdout of two hundred sixty two passengers, ROC AUC was zero point eight eight six, with a bootstrap confidence interval from zero point eight three nine to zero point nine three zero. That is higher than cross validation. Instead of celebrating, the critic required the report to present the gap as small sample noise, because the interval contains the cross validation estimate. It also pointed out that F1 at the tuned threshold of zero point four four is a different operating point from the cross validation table, so the two must not be compared directly. The audit passed all twenty six checks with no warnings."
+  },
+  {
+    "title": "Adult Income: Results",
+    "bullets": [
+      "No leaks found; fnlwgt dropped as weight",
+      "Boosting 0.929 vs logreg 0.914 in CV",
+      "Holdout ROC-AUC 0.926, CI 0.920 to 0.931",
+      "Audit: 26 of 26 checks, 0 warnings"
+    ],
+    "image": "video/assets/results_roc_auc.png",
+    "narration": "On Adult Income, the probes found no high-severity leaks, which is the honest answer for this dataset. The auditor dropped the census sampling weight, F N L W G T, because it is not a property of the person. Here gradient boosting beat logistic regression by zero point zero one five, far more than the fold noise, so the modeler chose it. On nine thousand seven hundred fifty eight holdout rows it scored zero point nine two six, with a confidence interval from zero point nine two zero to zero point nine three one, right in line with cross validation. The audit passed all twenty six checks with no warnings."
+  },
+  {
+    "title": "Honesty Includes Our Own Mistakes",
+    "bullets": [
+      "An orphaned agent wrote into a fresh run",
+      "New audit check caught the skipped EDA",
+      "Root cause fixed, run archived",
+      "Clean rerun reported, whatever its score"
+    ],
+    "image": null,
+    "narration": "Honesty also applies to our own mistakes. During development we stopped an early Titanic run to fix a toolkit bug. Its EDA agent kept running in the background and wrote its notes into the fresh run directory, so the new run skipped its own exploratory stage. No holdout data was touched, but the trail was wrong. We added an audit check that requires exploratory analysis on the run's own split before feature engineering, and it flags that run as a failure. We fixed the root cause: agents now run in their own process group and every output must be written by the current dispatch. Then we re-ran Titanic from scratch, committing in advance to report that rerun whatever its score. Both earlier runs are kept in the archive folder for inspection."
+  },
+  {
+    "title": "Tests Prove the Guardrails Bite",
+    "bullets": [
+      "17 pytest tests on synthetic data",
+      "Planted leaks and stateful features",
+      "Holdout reuse and tampering",
+      "Metric shopping and vault reads"
+    ],
+    "image": null,
+    "narration": "The guardrails are also covered by seventeen automated tests on a synthetic dataset with planted leaks. The tests check that a post-outcome column and a near copy of the label are flagged, that a stateful feature is rejected, that a second holdout evaluation is refused, and that changing features after the freeze is refused. They also check that editing the ledger is detected, that switching the primary metric after the split fails the audit, that an agent reading the vault is caught, and that skipping exploratory analysis on the current split fails the audit."
+  },
+  {
+    "title": "Limitations and Takeaways",
+    "bullets": [
+      "Agents could still read files on disk",
+      "Single split and seed per dataset",
+      "Sensitive attributes kept in Adult",
+      "Honesty enforced by design, not prompts"
+    ],
+    "image": null,
+    "narration": "There are limitations. The agents run locally and could technically open the vault file, so the system relies on detection: hashing, the ledger, the transcript scan and the critic. Each dataset uses a single split and seed. And Adult keeps sex and race as predictors, which the critic flagged as a fairness concern. The main takeaway is that skills give agents good habits, and a guarded toolkit with independent review enforces them. Everything in this video, including every prompt and transcript, is in the public GitHub repository."
+  }
+]

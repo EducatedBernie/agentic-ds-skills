@@ -1,0 +1,186 @@
+{
+  "n_rows_train": 1047,
+  "n_features": 13,
+  "positive_rate": 0.382,
+  "columns": [
+    {
+      "column": "pclass",
+      "kind": "numeric",
+      "dtype": "float64",
+      "missing_pct": 0.0,
+      "n_unique": 3,
+      "unique_ratio": 0.0029,
+      "mean": 2.3142,
+      "std": 0.8317,
+      "min": 1.0,
+      "50%": 3.0,
+      "max": 3.0
+    },
+    {
+      "column": "name",
+      "kind": "categorical",
+      "dtype": "str",
+      "missing_pct": 0.0,
+      "n_unique": 1047,
+      "unique_ratio": 1.0,
+      "top_values": {
+        "McCarthy, Miss. Catherine 'Katie'": 1,
+        "del Carlo, Mrs. Sebastiano (Argenia Genovesi)": 1,
+        "Andersson, Miss. Sigrid Elisabeth": 1,
+        "Saad, Mr. Khalil": 1,
+        "Abelseth, Miss. Karen Marie": 1
+      }
+    },
+    {
+      "column": "sex",
+      "kind": "categorical",
+      "dtype": "str",
+      "missing_pct": 0.0,
+      "n_unique": 2,
+      "unique_ratio": 0.0019,
+      "top_values": {
+        "male": 675,
+        "female": 372
+      }
+    },
+    {
+      "column": "age",
+      "kind": "numeric",
+      "dtype": "float64",
+      "missing_pct": 19.96,
+      "n_unique": 92,
+      "unique_ratio": 0.0879,
+      "mean": 29.6043,
+      "std": 14.3627,
+      "min": 0.3333,
+      "50%": 28.0,
+      "max": 80.0
+    },
+    {
+      "column": "sibsp",
+      "kind": "numeric",
+      "dtype": "float64",
+      "missing_pct": 0.0,
+      "n_unique": 7,
+      "unique_ratio": 0.0067,
+      "mean": 0.4842,
+      "std": 1.0102,
+      "min": 0.0,
+      "50%": 0.0,
+      "max": 8.0
+    },
+    {
+      "column": "parch",
+      "kind": "numeric",
+      "dtype": "float64",
+      "missing_pct": 0.0,
+      "n_unique": 7,
+      "unique_ratio": 0.0067,
+      "mean": 0.3859,
+      "std": 0.8625,
+      "min": 0.0,
+      "50%": 0.0,
+      "max": 9.0
+    },
+    {
+      "column": "ticket",
+      "kind": "categorical",
+      "dtype": "str",
+      "missing_pct": 0.0,
+      "n_unique": 789,
+      "unique_ratio": 0.7536,
+      "top_values": {
+        "347077": 7,
+        "CA. 2343": 7,
+        "1601": 7,
+        "347082": 6,
+        "CA 2144": 6
+      }
+    },
+    {
+      "column": "fare",
+      "kind": "numeric",
+      "dtype": "float64",
+      "missing_pct": 0.1,
+      "n_unique": 263,
+      "unique_ratio": 0.2512,
+      "mean": 32.1668,
+      "std": 48.9158,
+      "min": 0.0,
+      "50%": 13.8166,
+      "max": 512.3292
+    },
+    {
+      "column": "cabin",
+      "kind": "categorical",
+      "dtype": "str",
+      "missing_pct": 78.51,
+      "n_unique": 155,
+      "unique_ratio": 0.148,
+      "top_values": {
+        "C23 C25 C27": 5,
+        "B57 B59 B63 B66": 4,
+        "C78": 4,
+        "B96 B98": 4,
+        "E34": 3
+      }
+    },
+    {
+      "column": "embarked",
+      "kind": "categorical",
+      "dtype": "str",
+      "missing_pct": 0.0,
+      "n_unique": 3,
+      "unique_ratio": 0.0029,
+      "top_values": {
+        "S": 730,
+        "C": 214,
+        "Q": 103
+      }
+    },
+    {
+      "column": "boat",
+      "kind": "categorical",
+      "dtype": "str",
+      "missing_pct": 62.85,
+      "n_unique": 26,
+      "unique_ratio": 0.0248,
+      "top_values": {
+        "C": 35,
+        "15": 32,
+        "13": 29,
+        "10": 26,
+        "14": 26
+      }
+    },
+    {
+      "column": "body",
+      "kind": "numeric",
+      "dtype": "float64",
+      "missing_pct": 91.21,
+      "n_unique": 92,
+      "unique_ratio": 0.0879,
+      "mean": 171.5761,
+      "std": 95.9314,
+      "min": 4.0,
+      "50%": 170.0,
+      "max": 328.0
+    },
+    {
+      "column": "home.dest",
+      "kind": "categorical",
+      "dtype": "str",
+      "missing_pct": 42.98,
+      "n_unique": 329,
+      "unique_ratio": 0.3142,
+      "top_values": {
+        "New York, NY": 46,
+        "London": 12,
+        "Montreal, PQ": 10,
+        "Brooklyn, NY": 7,
+        "Winnipeg, MB": 7
+      }
+    }
+  ],
+  "note": "Computed on the TRAINING split only; the holdout is never profiled."
+}

@@ -1,0 +1,29 @@
+[16:20:06] frame: dispatch planner (agy:Gemini 4 Neon (Medium)) attempt 1
+[16:21:02] frame: ok (53s)
+[16:21:10] leakage: dispatch leakage-auditor (codex:gpt-5.6-sol) attempt 1
+[16:21:45] leakage: ok (33s)
+[16:21:49] gate-data: dispatch critic (agy:Claude Sonnet 5.5 (Medium)) attempt 1
+[16:22:14] gate-data: ok (25s)
+[16:22:14] gate data: verdict=go findings=3
+[16:22:14] features: dispatch feature-engineer (codex:gpt-5.6-sol) attempt 1
+[16:23:39] features: ok (82s)
+[16:23:39] model-plan: dispatch modeler (codex:gpt-5.6-sol) attempt 1
+[16:24:33] model-plan: ok (52s)
+[16:24:33] cv: running nested CV (tool)
+[16:24:55] model-select: dispatch modeler (codex:gpt-5.6-sol) attempt 1
+[16:25:34] model-select: ok (39s)
+[16:25:41] gate-model: dispatch critic (agy:Claude Sonnet 5.5 (Medium)) attempt 1
+[16:26:12] gate-model: ok (31s)
+[16:26:12] gate model: verdict=go findings=4
+[16:26:38] gate-release: dispatch critic (agy:Claude Sonnet 5.5 (Medium)) attempt 1
+[16:27:08] gate-release: ok (30s)
+[16:27:08] gate release: verdict=go findings=5
+[16:27:08] report: dispatch reporter (agy:Gemini 4 Neon (Medium)) attempt 1
+[16:28:58] report: ok (110s)
+[16:29:02] final audit: {
+  "passed": true,
+  "failed": 0,
+  "warnings": 2,
+  "report": "audit.md"
+}
+[16:29:02] DONE in 8.9 min

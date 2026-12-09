@@ -1,0 +1,9 @@
+{
+  "drop": [
+    {
+      "column": "fnlwgt",
+      "reason": "the final Census sampling weight is assigned during post-collection survey weighting and is not known from the individual's questionnaire at prediction time"
+    }
+  ],
+  "keep": []
+}

@@ -1,0 +1,5 @@
+# agent=planner backend=agy model=Gemini 4 Neon (Medium) rc=0 secs=50
+
+Created and validated [contract.json](file:///Users/bernie/Documents/SJSU%20Classes/255%20-%20Datamining/agentic-ds-skills/runs/adult/contract.json) for the Adult / Census Income prediction task (`primary_metric`: `roc_auc`, `secondary_metrics`: `average_precision`, `f1`, `brier`, `test_size`: `0.2`, `seed`: `42`, `threshold_objective`: `f1`).
+
+DONE: Framed the Adult / Census Income (>50K) prediction problem and wrote a validated problem contract to runs/adult/contract.json using roc_auc as the primary metric with average_precision, f1, and brier as secondary metrics.

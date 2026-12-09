@@ -1,0 +1,13 @@
+{
+  "business_question": "Using pre-voyage passenger manifest attributes available at boarding, predict whether a Titanic passenger survived the sinking (survived = 1) to rank survival likelihood and produce calibrated survival probabilities.",
+  "primary_metric": "roc_auc",
+  "secondary_metrics": [
+    "average_precision",
+    "f1",
+    "brier"
+  ],
+  "test_size": 0.2,
+  "seed": 42,
+  "threshold_objective": "f1",
+  "rationale": "ROC AUC is chosen as the primary metric because predicting survival is a probability ranking/risk-estimation problem on a moderately imbalanced binary target, and ROC AUC evaluates discrimination across all operating thresholds without collapsing to majority-class accuracy. Secondary metrics cover positive-class precision-recall (average_precision), thresholded classification balance (f1), and probability calibration (brier). A 0.20 test_size on 1,309 rows reserves ~262 holdout rows (meeting the >=250 holdout guideline) while retaining ~1,047 rows for cross-validated model development. The f1 threshold objective balances false positives and false negatives on the positive survival class when converting probabilities to binary predictions."
+}

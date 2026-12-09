@@ -1,0 +1,8 @@
+{"gate":"data","verdict":"go",
+"findings":[
+{"severity":"medium","issue":"cabin (78.5% missing, missingness AUC 0.62) is kept as pre-departure info, but in the Titanic manifest cabin values were largely recovered after the sinking (survivors/bodies), so missingness may partly encode outcome.","evidence":"leakage_decision.json:keep[cabin]; leakage_report.json:cabin.missingness_auc","fix":"Prefer coarse derived use (deck / has_cabin); note the caveat in the final report; consider an ablation without cabin."},
+{"severity":"medium","issue":"ticket and name allow_derived is permitted; any ticket-group-size or surname-frequency feature computed across rows would not be stateless and could leak across CV folds or the holdout.","evidence":"leakage_decision.json:drop[ticket,name].allow_derived","fix":"Feature engineer must restrict to row-wise rules (title, ticket prefix); validate at the features gate."},
+{"severity":"low","issue":"home.dest missingness AUC 0.60 and 43% missing; its destination field is weakly post-hoc, but it is high-cardinality.","evidence":"leakage_report.json:home.dest","fix":"Handle rare categories inside the Pipeline or drop it."},
+{"severity":"low","issue":"Holdout has 262 rows, so the AUC CI will be wide (about ±0.05).","evidence":"split.json:n_test","fix":"Report the CI and do not over-interpret small gains."}],
+"responsible_agent":"none",
+"summary":"The contract (roc_auc, 0.2 stratified split, seed 42) was fixed before modelling, and the split is a single stratified split with an untouched holdout and no row overlap. The high-severity leaks (boat, body) are dropped with timing arguments, and the audit passes 11/11; the remaining concerns (cabin, derived ticket/name) are medium and can be handled at the model gate."}

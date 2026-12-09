@@ -1,0 +1,21 @@
+{
+  "drop": [
+    {
+      "column": "boat",
+      "reason": "Lifeboat assignment is created during the sinking and rescue, after the prediction-time passenger manifest is known; it is post-outcome information."
+    },
+    {
+      "column": "body",
+      "reason": "A body identification number exists only after a deceased passenger is recovered, so it is unavailable at prediction time and directly reflects a post-outcome event."
+    },
+    {
+      "column": "ticket",
+      "reason": "The ticket is known before departure, but its raw value is a booking identifier rather than a stable passenger attribute; drop the raw identifier, while allowing later stateless row-wise extraction of pre-event structure such as its prefix or group marker."
+    },
+    {
+      "column": "name",
+      "reason": "The passenger name is known before departure, but the raw value uniquely identifies a passenger; drop the raw identifier, while allowing later stateless row-wise extraction of pre-event structure such as title."
+    }
+  ],
+  "keep": []
+}

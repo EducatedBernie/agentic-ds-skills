@@ -1,0 +1,4 @@
+{
+  "model": "logreg",
+  "reason": "Selected logreg: it has the highest nested-CV ROC-AUC at 0.855 +/- 0.011 and decisively beats the best dummy baseline (0.512 +/- 0.058) by a margin far larger than fold noise. Random forest (0.854 +/- 0.014) and hist_gb (0.851 +/- 0.010) are within one standard deviation of logreg, so the one-standard-error rule favors the simpler linear model. Secondary metrics show no red flags (average precision 0.824 +/- 0.011, F1 0.727 +/- 0.036); calibration is stable and strong (Brier 0.143 +/- 0.007, log loss 0.450 +/- 0.015), though random forest is marginally better on both calibration metrics."
+}

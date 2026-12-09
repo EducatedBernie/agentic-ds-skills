@@ -1,0 +1,8 @@
+{"gate": "data", "verdict": "go",
+ "findings": [
+  {"severity": "low", "issue": "Contract rationale quotes ~9,768 holdout / ~39,074 train rows, but the split has 9,758 / 39,032 after removing 52 exact duplicates.", "evidence": "contract.json:rationale vs split.json:n_test,n_train", "fix": "Cosmetic: cite split.json counts in reports."},
+  {"severity": "low", "issue": "2 holdout rows share identical feature vectors with training rows (not exact duplicates, so labels may differ); this is a negligible optimistic bias.", "evidence": "split.json:holdout_rows_with_identical_features_in_train", "fix": "Mention in the release report; no action needed."},
+  {"severity": "low", "issue": "fnlwgt is dropped with a timing argument and also has a unique ratio of 0.63 and AUC of 0.52, so the drop is safe. education and education-num are redundant, and sex, race and native-country are protected or sensitive attributes. None of these is leakage.", "evidence": "leakage_decision.json; leakage_report.json:columns", "fix": "Optionally note redundancy and fairness considerations in the model gate."}
+ ],
+ "responsible_agent": "none",
+ "summary": "The contract was fixed before modelling (roc_auc primary, with AP, F1 and Brier secondary), and the audit passed 11/11 checks. The split is a single stratified split with matching positive rates, no row overlap and the holdout untouched. The leakage probe flagged nothing above low severity, and fnlwgt was dropped with a sound reason."}

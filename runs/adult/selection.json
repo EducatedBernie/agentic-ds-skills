@@ -1,0 +1,4 @@
+{
+  "model": "hist_gb",
+  "reason": "Selected hist_gb: it has the highest nested-CV ROC-AUC at 0.929 +/- 0.002, versus 0.914 +/- 0.002 for the simpler logreg and 0.500 +/- 0.000 for the best dummy baseline. The 0.015 ROC-AUC advantage over logreg is much larger than one fold standard deviation, so the one-standard-error rule does not favor the simpler model. hist_gb also improves average precision (0.830 +/- 0.003), F1 (0.712 +/- 0.005), Brier score (0.088 +/- 0.001), and log loss (0.276 +/- 0.003), with stable folds and no calibration red flags."
+}

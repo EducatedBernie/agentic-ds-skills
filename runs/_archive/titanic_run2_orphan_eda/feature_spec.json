@@ -1,0 +1,21 @@
+{
+  "numeric": [
+    "age",
+    "family_size",
+    "is_child",
+    "log_fare",
+    "has_cabin"
+  ],
+  "categorical": [
+    "pclass",
+    "sex",
+    "embarked",
+    "family_size_group",
+    "cabin_deck",
+    "title",
+    "ticket_prefix",
+    "sex_pclass"
+  ],
+  "min_frequency": 15,
+  "notes": "Continuous age retains its broad signal while in-Pipeline median imputation and a missing indicator preserve age missingness; is_child captures the observed nonlinear survival advantage through age 12. family_size and its fixed solo/small/large grouping encode the strong inverted-U family effect without fold statistics. log_fare reduces fare's extreme right skew using a fixed row-wise transform, with missing fare imputed inside the Pipeline. has_cabin and cabin_deck retain the strong cabin-availability and coarse deck signals without exposing sparse raw cabin identifiers. pclass, sex, and embarked retain established manifest signal, while sex_pclass represents the documented interaction for linear models. title extracts broad social/age information from the permitted name identifier, and ticket_prefix retains coarse pre-boarding ticket-series signal from the permitted ticket identifier. min_frequency=15 pools rare titles, ticket prefixes, and cabin decks; all imputation, missing indicators, scaling, category vocabularies, and rare-level pooling are learned only inside each Pipeline fit."
+}

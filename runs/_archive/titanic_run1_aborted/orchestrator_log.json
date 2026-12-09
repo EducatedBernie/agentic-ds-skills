@@ -1,0 +1,112 @@
+[
+  {
+    "stage": "tool:validate contract",
+    "agent": "dsk",
+    "model": "deterministic",
+    "seconds": 2.5,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 0,
+    "ts": "2026-12-08T16:17:52"
+  },
+  {
+    "stage": "frame",
+    "agent": "planner",
+    "model": "agy:Gemini 4 Neon (Medium)",
+    "seconds": 39.9,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 1,
+    "ts": "2026-12-08T16:17:52"
+  },
+  {
+    "stage": "tool:split",
+    "agent": "dsk",
+    "model": "deterministic",
+    "seconds": 2.6,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 2,
+    "ts": "2026-12-08T16:17:54"
+  },
+  {
+    "stage": "tool:profile",
+    "agent": "dsk",
+    "model": "deterministic",
+    "seconds": 2.4,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 3,
+    "ts": "2026-12-08T16:17:57"
+  },
+  {
+    "stage": "tool:leakage",
+    "agent": "dsk",
+    "model": "deterministic",
+    "seconds": 3.1,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 4,
+    "ts": "2026-12-08T16:18:00"
+  },
+  {
+    "stage": "tool:validate leakage_decision",
+    "agent": "dsk",
+    "model": "deterministic",
+    "seconds": 2.6,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 5,
+    "ts": "2026-12-08T16:18:45"
+  },
+  {
+    "stage": "leakage",
+    "agent": "leakage-auditor",
+    "model": "codex:gpt-5.6-sol",
+    "seconds": 42.7,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 6,
+    "ts": "2026-12-08T16:18:45"
+  },
+  {
+    "stage": "tool:audit",
+    "agent": "dsk",
+    "model": "deterministic",
+    "seconds": 3.4,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 7,
+    "ts": "2026-12-08T16:18:48"
+  },
+  {
+    "stage": "gate-data",
+    "agent": "critic",
+    "model": "agy:Claude Sonnet 5.5 (Medium)",
+    "seconds": 19.1,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 8,
+    "ts": "2026-12-08T16:19:07"
+  },
+  {
+    "stage": "verdict-data",
+    "agent": "critic",
+    "model": "-",
+    "seconds": 0,
+    "attempts": 1,
+    "result": "go",
+    "seq": 9,
+    "ts": "2026-12-08T16:19:07"
+  },
+  {
+    "stage": "tool:eda",
+    "agent": "dsk",
+    "model": "deterministic",
+    "seconds": 2.0,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 10,
+    "ts": "2026-12-08T16:19:10"
+  }
+]

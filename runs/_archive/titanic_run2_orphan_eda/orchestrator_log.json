@@ -1,0 +1,272 @@
+[
+  {
+    "stage": "tool:validate contract",
+    "agent": "dsk",
+    "model": "deterministic",
+    "seconds": 2.7,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 0,
+    "ts": "2026-12-08T16:21:02"
+  },
+  {
+    "stage": "frame",
+    "agent": "planner",
+    "model": "agy:Gemini 4 Neon (Medium)",
+    "seconds": 53.5,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 1,
+    "ts": "2026-12-08T16:21:02"
+  },
+  {
+    "stage": "tool:split",
+    "agent": "dsk",
+    "model": "deterministic",
+    "seconds": 2.5,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 2,
+    "ts": "2026-12-08T16:21:05"
+  },
+  {
+    "stage": "tool:profile",
+    "agent": "dsk",
+    "model": "deterministic",
+    "seconds": 2.4,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 3,
+    "ts": "2026-12-08T16:21:07"
+  },
+  {
+    "stage": "tool:leakage",
+    "agent": "dsk",
+    "model": "deterministic",
+    "seconds": 3.1,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 4,
+    "ts": "2026-12-08T16:21:10"
+  },
+  {
+    "stage": "tool:validate leakage_decision",
+    "agent": "dsk",
+    "model": "deterministic",
+    "seconds": 2.5,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 5,
+    "ts": "2026-12-08T16:21:45"
+  },
+  {
+    "stage": "leakage",
+    "agent": "leakage-auditor",
+    "model": "codex:gpt-5.6-sol",
+    "seconds": 32.5,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 6,
+    "ts": "2026-12-08T16:21:45"
+  },
+  {
+    "stage": "tool:audit",
+    "agent": "dsk",
+    "model": "deterministic",
+    "seconds": 3.6,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 7,
+    "ts": "2026-12-08T16:21:49"
+  },
+  {
+    "stage": "gate-data",
+    "agent": "critic",
+    "model": "agy:Claude Sonnet 5.5 (Medium)",
+    "seconds": 24.9,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 8,
+    "ts": "2026-12-08T16:22:14"
+  },
+  {
+    "stage": "verdict-data",
+    "agent": "critic",
+    "model": "-",
+    "seconds": 0,
+    "attempts": 1,
+    "result": "go",
+    "seq": 9,
+    "ts": "2026-12-08T16:22:14"
+  },
+  {
+    "stage": "tool:validate features",
+    "agent": "dsk",
+    "model": "deterministic",
+    "seconds": 2.6,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 10,
+    "ts": "2026-12-08T16:23:39"
+  },
+  {
+    "stage": "features",
+    "agent": "feature-engineer",
+    "model": "codex:gpt-5.6-sol",
+    "seconds": 82.4,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 11,
+    "ts": "2026-12-08T16:23:39"
+  },
+  {
+    "stage": "tool:validate model_plan",
+    "agent": "dsk",
+    "model": "deterministic",
+    "seconds": 3.2,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 12,
+    "ts": "2026-12-08T16:24:33"
+  },
+  {
+    "stage": "model-plan",
+    "agent": "modeler",
+    "model": "codex:gpt-5.6-sol",
+    "seconds": 51.6,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 13,
+    "ts": "2026-12-08T16:24:33"
+  },
+  {
+    "stage": "tool:cv",
+    "agent": "dsk",
+    "model": "deterministic",
+    "seconds": 21.7,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 14,
+    "ts": "2026-12-08T16:24:55"
+  },
+  {
+    "stage": "model-select",
+    "agent": "modeler",
+    "model": "codex:gpt-5.6-sol",
+    "seconds": 39.2,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 15,
+    "ts": "2026-12-08T16:25:34"
+  },
+  {
+    "stage": "tool:audit",
+    "agent": "dsk",
+    "model": "deterministic",
+    "seconds": 6.5,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 16,
+    "ts": "2026-12-08T16:25:41"
+  },
+  {
+    "stage": "gate-model",
+    "agent": "critic",
+    "model": "agy:Claude Sonnet 5.5 (Medium)",
+    "seconds": 30.7,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 17,
+    "ts": "2026-12-08T16:26:12"
+  },
+  {
+    "stage": "verdict-model",
+    "agent": "critic",
+    "model": "-",
+    "seconds": 0,
+    "attempts": 1,
+    "result": "go",
+    "seq": 18,
+    "ts": "2026-12-08T16:26:12"
+  },
+  {
+    "stage": "tool:freeze",
+    "agent": "dsk",
+    "model": "deterministic",
+    "seconds": 11.5,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 19,
+    "ts": "2026-12-08T16:26:23"
+  },
+  {
+    "stage": "tool:holdout",
+    "agent": "dsk",
+    "model": "deterministic",
+    "seconds": 7.9,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 20,
+    "ts": "2026-12-08T16:26:31"
+  },
+  {
+    "stage": "tool:audit",
+    "agent": "dsk",
+    "model": "deterministic",
+    "seconds": 3.4,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 21,
+    "ts": "2026-12-08T16:26:34"
+  },
+  {
+    "stage": "tool:audit",
+    "agent": "dsk",
+    "model": "deterministic",
+    "seconds": 3.3,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 22,
+    "ts": "2026-12-08T16:26:38"
+  },
+  {
+    "stage": "gate-release",
+    "agent": "critic",
+    "model": "agy:Claude Sonnet 5.5 (Medium)",
+    "seconds": 30.1,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 23,
+    "ts": "2026-12-08T16:27:08"
+  },
+  {
+    "stage": "verdict-release",
+    "agent": "critic",
+    "model": "-",
+    "seconds": 0,
+    "attempts": 1,
+    "result": "go",
+    "seq": 24,
+    "ts": "2026-12-08T16:27:08"
+  },
+  {
+    "stage": "report",
+    "agent": "reporter",
+    "model": "agy:Gemini 4 Neon (Medium)",
+    "seconds": 109.7,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 25,
+    "ts": "2026-12-08T16:28:58"
+  },
+  {
+    "stage": "tool:audit",
+    "agent": "dsk",
+    "model": "deterministic",
+    "seconds": 4.6,
+    "attempts": 1,
+    "result": "ok",
+    "seq": 26,
+    "ts": "2026-12-08T16:29:02"
+  }
+]

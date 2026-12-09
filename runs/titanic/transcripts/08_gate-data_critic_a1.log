@@ -1,0 +1,3 @@
+# agent=critic backend=agy model=Claude Sonnet 5.5 (Medium) rc=0 secs=21
+
+DONE: The data gate verdict is `go`, written to `runs/titanic/critic/data.json`. The audit passed 11 of 11 checks and `boat` and `body` are dropped. I left two medium notes (`cabin` missingness, and `ticket`/`name` features that must be row-wise only) and two low notes.

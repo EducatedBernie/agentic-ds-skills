@@ -1,0 +1,20 @@
+{
+  "candidates": [
+    {
+      "name": "logreg",
+      "grid": {
+        "C": [0.1, 1.0, 10.0],
+        "class_weight": [null, "balanced"]
+      }
+    },
+    {
+      "name": "hist_gb",
+      "grid": {
+        "learning_rate": [0.05, 0.1],
+        "max_leaf_nodes": [15, 31],
+        "l2_regularization": [0.0, 1.0]
+      }
+    }
+  ],
+  "rationale": "Use a regularized logistic regression as the simpler linear reference and histogram gradient boosting as a complementary non-linear candidate for the documented inverted-U age effect, hours-per-week thresholds, and zero-inflated capital signals. The logistic grid has 6 configurations and tests native class priors against balanced weighting because weighting may improve minority ranking or threshold performance but can worsen Brier score and log loss. The boosting grid has 8 configurations, varying learning rate, tree complexity, and regularization while remaining deliberately small. Selection should use nested-CV ROC-AUC mean plus fold standard deviation, apply the one-standard-error rule in favor of logistic regression when warranted, and reject candidates with unstable folds or calibration red flags across Brier score and log loss."
+}

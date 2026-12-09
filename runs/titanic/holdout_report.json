@@ -1,0 +1,90 @@
+{
+  "model": "logreg",
+  "params": {
+    "C": 0.1,
+    "class_weight": "balanced"
+  },
+  "threshold": 0.44,
+  "n_holdout": 262,
+  "positive_rate_holdout": 0.3816793893129771,
+  "primary_metric": "roc_auc",
+  "metrics_at_frozen_threshold": {
+    "roc_auc": 0.8864197530864197,
+    "average_precision": 0.8558969578696809,
+    "f1": 0.776255707762557,
+    "balanced_accuracy": 0.8200617283950618,
+    "accuracy": 0.8129770992366412,
+    "precision": 0.7142857142857143,
+    "recall": 0.85,
+    "brier": 0.13058299599983578,
+    "log_loss": 0.42568700501430795
+  },
+  "bootstrap_95ci": {
+    "roc_auc": [
+      0.8386030011128656,
+      0.9303905091917571
+    ],
+    "average_precision": [
+      0.785047963438989,
+      0.9164882623654985
+    ],
+    "f1": [
+      0.7135171047545419,
+      0.8325388145688898
+    ],
+    "balanced_accuracy": [
+      0.7727453706758941,
+      0.8635387496388582
+    ],
+    "accuracy": [
+      0.767175572519084,
+      0.8587786259541985
+    ],
+    "precision": [
+      0.6324561403508772,
+      0.7876173236792706
+    ],
+    "recall": [
+      0.7727160216021602,
+      0.9130568974771872
+    ],
+    "brier": [
+      0.10745957405534043,
+      0.1532642852254535
+    ],
+    "log_loss": [
+      0.36453728533964475,
+      0.4873797231104143
+    ]
+  },
+  "metrics_at_0.5": {
+    "roc_auc": 0.8864197530864197,
+    "average_precision": 0.8558969578696809,
+    "f1": 0.7772511848341233,
+    "balanced_accuracy": 0.8204938271604938,
+    "accuracy": 0.8206106870229007,
+    "precision": 0.7387387387387387,
+    "recall": 0.82,
+    "brier": 0.13058299599983578,
+    "log_loss": 0.42568700501430795
+  },
+  "baseline_dummy_most_frequent": {
+    "roc_auc": 0.5,
+    "average_precision": 0.3816793893129771,
+    "f1": 0.0,
+    "balanced_accuracy": 0.5,
+    "accuracy": 0.6183206106870229,
+    "precision": 0.0,
+    "recall": 0.0,
+    "brier": 0.3816793893129771,
+    "log_loss": 13.182739082026979
+  },
+  "cv_vs_holdout": {
+    "cv_mean": 0.854509466308885,
+    "cv_std": 0.011098761620955754,
+    "holdout": 0.8864197530864197,
+    "gap": 0.03191028677753471,
+    "within_2_std": true
+  },
+  "evaluations_of_this_holdout": 1
+}

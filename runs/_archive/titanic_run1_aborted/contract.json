@@ -1,0 +1,13 @@
+{
+  "business_question": "Using pre-boarding passenger manifest attributes (e.g., ticket class, demographics, family relations, fare, cabin, and embarkation port), predict the probability that a Titanic passenger survived the disaster (survived = 1).",
+  "primary_metric": "roc_auc",
+  "secondary_metrics": [
+    "average_precision",
+    "f1",
+    "brier"
+  ],
+  "test_size": 0.2,
+  "seed": 42,
+  "threshold_objective": "f1",
+  "rationale": "Predicting passenger survival from pre-boarding manifest data is a moderately imbalanced binary classification and risk-ranking problem (historically ~38% survival). ROC-AUC is chosen as the primary metric because it is threshold-independent, robust to class imbalance, and evaluates overall ranking/discrimination across all decision thresholds. Secondary metrics complement this: average_precision summarizes precision-recall trade-offs for the minority positive class (survivors), f1 captures thresholded classification performance balancing false positives and false negatives, and brier evaluates probability calibration so predicted survival probabilities are reliable. A test_size of 0.20 on 1,309 rows reserves ~262 holdout rows (meeting the >=250 holdout guideline for reliable evaluation) while preserving ~80% (~1,047 rows) for training and cross-validation. The threshold_objective is set to f1 because false positives (incorrectly predicting survival) and false negatives (missing an actual survivor) carry comparable cost in retrospective survival classification and F1 balances precision and recall for the positive class."
+}

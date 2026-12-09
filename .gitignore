@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+.pytest_cache/
+data/raw/
+runs/**/data/
+runs/**/vault/
+video/build/
+video/tts_cache/
+*.egg-info/

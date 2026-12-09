@@ -1,0 +1,203 @@
+{
+  "n_rows_train": 39032,
+  "n_features": 14,
+  "positive_rate": 0.2394,
+  "columns": [
+    {
+      "column": "age",
+      "kind": "numeric",
+      "dtype": "float64",
+      "missing_pct": 0.0,
+      "n_unique": 74,
+      "unique_ratio": 0.0019,
+      "mean": 38.6437,
+      "std": 13.6995,
+      "min": 17.0,
+      "50%": 37.0,
+      "max": 90.0
+    },
+    {
+      "column": "workclass",
+      "kind": "categorical",
+      "dtype": "str",
+      "missing_pct": 5.72,
+      "n_unique": 8,
+      "unique_ratio": 0.0002,
+      "top_values": {
+        "Private": 27088,
+        "Self-emp-not-inc": 3104,
+        "Local-gov": 2522,
+        "State-gov": 1590,
+        "Self-emp-inc": 1330
+      }
+    },
+    {
+      "column": "fnlwgt",
+      "kind": "numeric",
+      "dtype": "float64",
+      "missing_pct": 0.0,
+      "n_unique": 24685,
+      "unique_ratio": 0.6324,
+      "mean": 189746.7265,
+      "std": 105772.8399,
+      "min": 12285.0,
+      "50%": 178253.0,
+      "max": 1490400.0
+    },
+    {
+      "column": "education",
+      "kind": "categorical",
+      "dtype": "str",
+      "missing_pct": 0.0,
+      "n_unique": 16,
+      "unique_ratio": 0.0004,
+      "top_values": {
+        "HS-grad": 12672,
+        "Some-college": 8647,
+        "Bachelors": 6406,
+        "Masters": 2129,
+        "Assoc-voc": 1669
+      }
+    },
+    {
+      "column": "education-num",
+      "kind": "numeric",
+      "dtype": "float64",
+      "missing_pct": 0.0,
+      "n_unique": 16,
+      "unique_ratio": 0.0004,
+      "mean": 10.0757,
+      "std": 2.5657,
+      "min": 1.0,
+      "50%": 10.0,
+      "max": 16.0
+    },
+    {
+      "column": "marital-status",
+      "kind": "categorical",
+      "dtype": "str",
+      "missing_pct": 0.0,
+      "n_unique": 7,
+      "unique_ratio": 0.0002,
+      "top_values": {
+        "Married-civ-spouse": 17856,
+        "Never-married": 12888,
+        "Divorced": 5311,
+        "Separated": 1241,
+        "Widowed": 1209
+      }
+    },
+    {
+      "column": "occupation",
+      "kind": "categorical",
+      "dtype": "str",
+      "missing_pct": 5.74,
+      "n_unique": 14,
+      "unique_ratio": 0.0004,
+      "top_values": {
+        "Prof-specialty": 4913,
+        "Exec-managerial": 4901,
+        "Craft-repair": 4899,
+        "Adm-clerical": 4482,
+        "Sales": 4406
+      }
+    },
+    {
+      "column": "relationship",
+      "kind": "categorical",
+      "dtype": "str",
+      "missing_pct": 0.0,
+      "n_unique": 6,
+      "unique_ratio": 0.0002,
+      "top_values": {
+        "Husband": 15726,
+        "Not-in-family": 10039,
+        "Own-child": 6075,
+        "Unmarried": 4119,
+        "Wife": 1873
+      }
+    },
+    {
+      "column": "race",
+      "kind": "categorical",
+      "dtype": "str",
+      "missing_pct": 0.0,
+      "n_unique": 5,
+      "unique_ratio": 0.0001,
+      "top_values": {
+        "White": 33338,
+        "Black": 3760,
+        "Asian-Pac-Islander": 1226,
+        "Amer-Indian-Eskimo": 377,
+        "Other": 331
+      }
+    },
+    {
+      "column": "sex",
+      "kind": "categorical",
+      "dtype": "str",
+      "missing_pct": 0.0,
+      "n_unique": 2,
+      "unique_ratio": 0.0001,
+      "top_values": {
+        "Male": 26088,
+        "Female": 12944
+      }
+    },
+    {
+      "column": "capital-gain",
+      "kind": "numeric",
+      "dtype": "float64",
+      "missing_pct": 0.0,
+      "n_unique": 122,
+      "unique_ratio": 0.0031,
+      "mean": 1090.0385,
+      "std": 7558.6118,
+      "min": 0.0,
+      "50%": 0.0,
+      "max": 99999.0
+    },
+    {
+      "column": "capital-loss",
+      "kind": "numeric",
+      "dtype": "float64",
+      "missing_pct": 0.0,
+      "n_unique": 98,
+      "unique_ratio": 0.0025,
+      "mean": 88.957,
+      "std": 405.9094,
+      "min": 0.0,
+      "50%": 0.0,
+      "max": 4356.0
+    },
+    {
+      "column": "hours-per-week",
+      "kind": "numeric",
+      "dtype": "float64",
+      "missing_pct": 0.0,
+      "n_unique": 94,
+      "unique_ratio": 0.0024,
+      "mean": 40.4161,
+      "std": 12.3937,
+      "min": 1.0,
+      "50%": 40.0,
+      "max": 99.0
+    },
+    {
+      "column": "native-country",
+      "kind": "categorical",
+      "dtype": "str",
+      "missing_pct": 1.73,
+      "n_unique": 41,
+      "unique_ratio": 0.0011,
+      "top_values": {
+        "United-States": 35006,
+        "Mexico": 759,
+        "Philippines": 237,
+        "Germany": 173,
+        "Puerto-Rico": 150
+      }
+    }
+  ],
+  "note": "Computed on the TRAINING split only; the holdout is never profiled."
+}

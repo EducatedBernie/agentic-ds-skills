@@ -1,0 +1,12 @@
+{
+  "n_raw": 1309,
+  "exact_duplicates_removed": 0,
+  "n_train": 1047,
+  "n_test": 262,
+  "pos_rate_train": 0.38204393505253104,
+  "pos_rate_test": 0.3816793893129771,
+  "holdout_rows_with_identical_features_in_train": 0,
+  "test_size": 0.2,
+  "seed": 42,
+  "stratified": true
+}

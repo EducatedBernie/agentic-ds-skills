@@ -1,0 +1,3 @@
+# agent=critic backend=agy model=Claude Sonnet 5.5 (Medium) rc=0 secs=19
+
+DONE: Data gate verdict is "go". The audit passed 11/11 checks and `boat`, `body`, `name` and `ticket` are all dropped with reasons. The one medium finding is that `cabin` and `home.dest` have no leakage decision. The verdict is in `runs/titanic/critic/data.json`.

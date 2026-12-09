@@ -1,0 +1,9 @@
+{"gate": "model", "verdict": "go",
+ "findings": [
+  {"severity": "low", "issue": "fnlwgt drop is justified as 'post-collection' weighting; it is really a sampling weight with ~0 target correlation, so the timing argument is conservative rather than strictly a leak. Harmless to the model.", "evidence": "leakage_decision.json:drop[0]; eda_notes.md r=-0.0057", "fix": "None required; optionally reword the reason."},
+  {"severity": "low", "issue": "selection.json asserts 'no calibration red flags' but only Brier/log-loss are reported; no reliability curve or calibration check backs the claim.", "evidence": "selection.json:reason; cv_summary.md", "fix": "Soften the wording or add a calibration plot before release."},
+  {"severity": "low", "issue": "logreg shows unstable threshold-dependent metrics across outer folds (precision std 0.067, recall std 0.093), likely from class_weight choice varying per fold. This does not affect the selected hist_gb.", "evidence": "cv_summary.md logreg row", "fix": "None for selection; note it in the report."},
+  {"severity": "low", "issue": "sex, race and native-country are used as predictors. This is a fairness and governance concern, not a leakage one.", "evidence": "feature_spec.json:categorical", "fix": "Mention in the final report; consider a subgroup audit."}
+ ],
+ "responsible_agent": "none",
+ "summary": "Audit passes 17/17. features.py is stateless and row-wise, only fnlwgt and education are dropped, no dropped column re-enters, and preprocessing is inside a nested-CV Pipeline using 1 of 3 allowed CV runs with grids of 6 and 8 configs. hist_gb beats logreg by 0.015 ROC-AUC (fold std 0.002) and the dummy baselines by about 0.43, so the margin is well outside fold noise and the selection is justified."}

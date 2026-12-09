@@ -1,0 +1,20 @@
+{
+  "candidates": [
+    {
+      "name": "logreg",
+      "grid": {
+        "C": [0.1, 1.0, 10.0],
+        "class_weight": [null, "balanced"]
+      }
+    },
+    {
+      "name": "hist_gb",
+      "grid": {
+        "learning_rate": [0.05, 0.1],
+        "max_leaf_nodes": [15, 31],
+        "l2_regularization": [0.0, 1.0]
+      }
+    }
+  ],
+  "rationale": "Regularized logistic regression is the simple, interpretable linear reference and should exploit the engineered sex-by-class, child, family-size, and log-fare features while often producing well-behaved probabilities. Histogram gradient boosting is a complementary nonlinear candidate that can capture residual interactions and threshold effects in the mixed manifest features. The compact grids contain 6 and 8 configurations respectively, use the natural class distribution as well as a balanced logistic alternative, and leave nested CV to compare ROC-AUC, fold stability, secondary metrics, and calibration without over-tuning."
+}

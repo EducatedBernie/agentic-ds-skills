@@ -1,0 +1,10 @@
+# agent=critic backend=agy model=Claude Sonnet 5.5 (Medium) rc=0 secs=31
+
+I reviewed the model gate and wrote a `go` verdict to `runs/titanic/critic/model.json`.
+
+DONE: Model gate `go`: the audit passes all 17 checks, features are stateless, and nested CV beats the baselines by a wide margin. The only caveats are a medium note on when cabin was recorded and a logreg vs `hist_gb` tie.
+
+- **Audit:** The one warning, `no_agent_read_the_vault`, is a false positive. The match is in the feature-engineer transcript, which printed the audit source code. The holdout hash still equals the split-time hash.
+- **Leakage and features:** The features are row-wise and stateless. The dropped columns (`boat`, `body`, `name`, `ticket`, raw `cabin`, `home.dest`) do not come back in. The one concern is `has_cabin` and `cabin_deck`, because cabin was often recorded after the fact, especially for survivors. I rated that medium and suggested documenting the assumption or running an ablation.
+- **Baselines and noise:** Logreg scores 0.853 ROC-AUC against about 0.51 for the best dummy, a gap many times the fold std. Logreg vs `hist_gb` (0.853 vs 0.850) is a tie well inside the fold std, so choosing logreg is a simplicity tie-break, not a real win.
+- **Search budget:** The run used 1 CV run (budget 3) with grids of 6 and 8 configurations.

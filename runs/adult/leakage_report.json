@@ -1,0 +1,153 @@
+{
+  "computed_on": "training split only",
+  "thresholds": {
+    "auc_high": 0.9,
+    "auc_medium": 0.8,
+    "segment_purity": 0.995,
+    "segment_min_support": 0.03
+  },
+  "flagged_high": [],
+  "flagged_medium": [],
+  "columns": [
+    {
+      "column": "relationship",
+      "severity": "low",
+      "single_feature_auc": 0.7803,
+      "missingness_auc": 0.5,
+      "unique_ratio": 0.0002,
+      "deterministic_segments": [],
+      "suspicious_name": false,
+      "reasons": []
+    },
+    {
+      "column": "marital-status",
+      "severity": "low",
+      "single_feature_auc": 0.7703,
+      "missingness_auc": 0.5,
+      "unique_ratio": 0.0002,
+      "deterministic_segments": [],
+      "suspicious_name": false,
+      "reasons": []
+    },
+    {
+      "column": "occupation",
+      "severity": "low",
+      "single_feature_auc": 0.7269,
+      "missingness_auc": 0.5229,
+      "unique_ratio": 0.0004,
+      "deterministic_segments": [],
+      "suspicious_name": false,
+      "reasons": []
+    },
+    {
+      "column": "education-num",
+      "severity": "low",
+      "single_feature_auc": 0.7109,
+      "missingness_auc": 0.5,
+      "unique_ratio": 0.0004,
+      "deterministic_segments": [],
+      "suspicious_name": false,
+      "reasons": []
+    },
+    {
+      "column": "education",
+      "severity": "low",
+      "single_feature_auc": 0.7107,
+      "missingness_auc": 0.5,
+      "unique_ratio": 0.0004,
+      "deterministic_segments": [],
+      "suspicious_name": false,
+      "reasons": []
+    },
+    {
+      "column": "age",
+      "severity": "low",
+      "single_feature_auc": 0.6989,
+      "missingness_auc": 0.5,
+      "unique_ratio": 0.0019,
+      "deterministic_segments": [],
+      "suspicious_name": false,
+      "reasons": []
+    },
+    {
+      "column": "hours-per-week",
+      "severity": "low",
+      "single_feature_auc": 0.6744,
+      "missingness_auc": 0.5,
+      "unique_ratio": 0.0024,
+      "deterministic_segments": [],
+      "suspicious_name": false,
+      "reasons": []
+    },
+    {
+      "column": "sex",
+      "severity": "low",
+      "single_feature_auc": 0.6172,
+      "missingness_auc": 0.5,
+      "unique_ratio": 0.0001,
+      "deterministic_segments": [],
+      "suspicious_name": false,
+      "reasons": []
+    },
+    {
+      "column": "capital-gain",
+      "severity": "low",
+      "single_feature_auc": 0.6047,
+      "missingness_auc": 0.5,
+      "unique_ratio": 0.0031,
+      "deterministic_segments": [],
+      "suspicious_name": false,
+      "reasons": []
+    },
+    {
+      "column": "workclass",
+      "severity": "low",
+      "single_feature_auc": 0.5829,
+      "missingness_auc": 0.5228,
+      "unique_ratio": 0.0002,
+      "deterministic_segments": [],
+      "suspicious_name": false,
+      "reasons": []
+    },
+    {
+      "column": "capital-loss",
+      "severity": "low",
+      "single_feature_auc": 0.5457,
+      "missingness_auc": 0.5,
+      "unique_ratio": 0.0025,
+      "deterministic_segments": [],
+      "suspicious_name": false,
+      "reasons": []
+    },
+    {
+      "column": "race",
+      "severity": "low",
+      "single_feature_auc": 0.5368,
+      "missingness_auc": 0.5,
+      "unique_ratio": 0.0001,
+      "deterministic_segments": [],
+      "suspicious_name": false,
+      "reasons": []
+    },
+    {
+      "column": "native-country",
+      "severity": "low",
+      "single_feature_auc": 0.523,
+      "missingness_auc": 0.5005,
+      "unique_ratio": 0.0011,
+      "deterministic_segments": [],
+      "suspicious_name": false,
+      "reasons": []
+    },
+    {
+      "column": "fnlwgt",
+      "severity": "low",
+      "single_feature_auc": 0.5182,
+      "missingness_auc": 0.5,
+      "unique_ratio": 0.6324,
+      "deterministic_segments": [],
+      "suspicious_name": false,
+      "reasons": []
+    }
+  ]
+}

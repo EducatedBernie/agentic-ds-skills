@@ -1,0 +1,7 @@
+{"gate": "data", "verdict": "go",
+ "findings": [
+  {"severity": "medium", "issue": "cabin and home.dest were not dropped or explicitly decided; their missingness is partly a record-keeping artifact (information gathered post-disaster from survivors), with missingness AUC 0.62/0.60.", "evidence": "leakage_report.json:columns[cabin,home.dest]; leakage_decision.json has no entry", "fix": "Feature engineer should prefer stateless features (e.g. deck letter) and justify the timing; consider ablation with and without them."},
+  {"severity": "low", "issue": "Leakage decision lists keep as empty; low-severity columns (age, embarked, sex, pclass, fare, sibsp, parch) lack written timing reasons, though all are plausibly known at boarding.", "evidence": "leakage_decision.json:keep", "fix": "Optionally add timing reasons."},
+  {"severity": "low", "issue": "Contract fixed pre-modelling (roc_auc, test_size 0.2, seed 42); holdout ~262 rows gives a wide AUC CI.", "evidence": "contract.json; audit contract_unchanged_since_split", "fix": "Report bootstrap CI at release."}],
+ "responsible_agent": "none",
+ "summary": "Audit passes 11/11: contract fixed before modelling, single stratified split with untouched holdout and no overlap, and boat/body (high) plus name/ticket (identifiers) dropped with timing reasons. Residual risk is the undecided cabin/home.dest missingness signal, which is medium and can be handled in feature engineering."}

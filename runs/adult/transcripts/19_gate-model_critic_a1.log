@@ -1,0 +1,15 @@
+# agent=critic backend=agy model=Claude Sonnet 5.5 (Medium) rc=0 secs=27
+
+I wrote the model-gate verdict to `runs/adult/critic/model.json`. It is `go`, with four low-severity findings and no responsible agent.
+
+- **Audit:** all 17 checks pass, and nothing in the artifacts contradicted it.
+- **Leakage:** `features.py` is stateless and row-wise. It drops only `fnlwgt` and `education`, and no dropped column comes back in through the feature spec.
+- **Pipeline and budget:** preprocessing sits inside a nested-CV Pipeline. The run used 1 of 3 allowed CV runs, with grids of 6 and 8 configurations.
+- **Baseline margin:** `hist_gb` beats `logreg` by 0.015 ROC-AUC against a fold std of 0.002. It beats the dummy baselines by about 0.43, so the gain is well outside fold noise.
+- **Low findings:**
+  - The `fnlwgt` drop reason is conservative rather than a true leak.
+  - `selection.json` claims "no calibration red flags" without a calibration check behind it.
+  - `logreg` metrics are unstable across folds, but this doesn't affect the selected model.
+  - The model uses sex, race and native-country as predictors, which is a fairness concern rather than leakage.
+
+DONE: Model gate verdict is "go": the audit passes 17/17, there is no leakage, and `hist_gb` beats `logreg` by 0.015 ROC-AUC against a 0.002 fold std.

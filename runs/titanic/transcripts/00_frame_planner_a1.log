@@ -1,0 +1,5 @@
+# agent=planner backend=agy model=Gemini 4 Neon (Medium) rc=0 secs=41
+
+Wrote and validated [contract.json](file:///Users/bernie/Documents/SJSU%20Classes/255%20-%20Datamining/agentic-ds-skills/runs/titanic/contract.json) with `roc_auc` as the primary metric, `["average_precision", "f1", "brier"]` as secondary metrics, `test_size: 0.2` (~262 holdout rows), `seed: 42`, and `threshold_objective: "f1"`.
+
+DONE: Created and validated the Titanic problem contract in runs/titanic/contract.json using roc_auc as the primary metric, average_precision/f1/brier as secondary metrics, a 0.20 holdout split, seed 42, and f1 threshold optimization.

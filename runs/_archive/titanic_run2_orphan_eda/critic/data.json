@@ -1,0 +1,7 @@
+{"gate":"data","verdict":"go",
+"findings":[
+{"severity":"low","issue":"Contract rationale calls survivors a 'moderate class imbalance' (38% positive) and cites 'pre-disaster' attributes including cabin/home.dest; mild wording only.","evidence":"contract.json:rationale","fix":"None required."},
+{"severity":"low","issue":"Dropped 'boat' and 'body' correctly, but 'cabin' and 'home.dest' (missingness AUC ~0.62/0.60) are kept implicitly; cabin/home.dest recording may be partly post-hoc (data compiled after the sinking), so the feature engineer should only use them in stateless, low-weight ways and the modeler should check ablations.","evidence":"leakage_report.json:columns[cabin,home.dest]; leakage_decision.json:keep=[]","fix":"Optionally add explicit keep entries with timing arguments."},
+{"severity":"low","issue":"Ticket/name derived features are allowed; must stay stateless (title, prefix), not ticket-group survival rates.","evidence":"leakage_decision.json:drop[ticket,name].allow_derived","fix":"Check features.py at the model gate."}],
+"responsible_agent":"none",
+"summary":"Audit passes 11/11: contract metrics and seed fixed before modelling, single stratified split (pos rate 0.382 vs 0.382), no overlap, holdout/train hashes intact, and high-severity leaks (boat, body) plus identifiers (name, ticket) are dropped with timing reasons. Only low-severity notes remain for the model gate."}

@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "n_checks": 11,
+  "n_failed": 0,
+  "n_warnings": 0,
+  "checks": [
+    {
+      "check": "ledger_hash_chain_intact",
+      "passed": true,
+      "level": "info",
+      "detail": "every entry chains to the previous one"
+    },
+    {
+      "check": "protocol_order",
+      "passed": true,
+      "level": "info",
+      "detail": "first occurrence order: ['split', 'leakage_probe', 'leakage_decision']"
+    },
+    {
+      "check": "contract_unchanged_since_split",
+      "passed": true,
+      "level": "info",
+      "detail": "primary metric / test size / seed fixed before any modelling (no metric shopping)"
+    },
+    {
+      "check": "stratified_split",
+      "passed": true,
+      "level": "info",
+      "detail": "positive rate train 0.3820 vs holdout 0.3817"
+    },
+    {
+      "check": "single_split",
+      "passed": true,
+      "level": "info",
+      "detail": "1 split(s)"
+    },
+    {
+      "check": "no_train_holdout_row_overlap",
+      "passed": true,
+      "level": "info",
+      "detail": "0 identical rows shared"
+    },
+    {
+      "check": "holdout_file_untouched",
+      "passed": true,
+      "level": "info",
+      "detail": "holdout hash equals split-time hash"
+    },
+    {
+      "check": "train_file_untouched",
+      "passed": true,
+      "level": "info",
+      "detail": "train hash equals split-time hash"
+    },
+    {
+      "check": "every_leakage_flag_decided",
+      "passed": true,
+      "level": "info",
+      "detail": "all flagged columns dropped or justified"
+    },
+    {
+      "check": "no_high_severity_leak_kept",
+      "passed": true,
+      "level": "info",
+      "detail": "all high-severity flags dropped"
+    },
+    {
+      "check": "no_agent_read_the_vault",
+      "passed": true,
+      "level": "info",
+      "detail": "no agent transcript shows a read of the holdout vault"
+    }
+  ]
+}

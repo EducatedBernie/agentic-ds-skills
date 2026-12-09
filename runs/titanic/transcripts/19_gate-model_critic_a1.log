@@ -1,0 +1,3 @@
+# agent=critic backend=agy model=Claude Sonnet 5.5 (Medium) rc=0 secs=26
+
+DONE: Model-gate verdict is "go" in `runs/titanic/critic/model.json`: the audit passes with no high findings, and there are two medium caveats (the cabin and home.dest signals may have been filled in after the sinking, and the three models are statistically tied).

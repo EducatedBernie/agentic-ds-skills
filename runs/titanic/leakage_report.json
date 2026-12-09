@@ -1,0 +1,171 @@
+{
+  "computed_on": "training split only",
+  "thresholds": {
+    "auc_high": 0.9,
+    "auc_medium": 0.8,
+    "segment_purity": 0.995,
+    "segment_min_support": 0.03
+  },
+  "flagged_high": [
+    "boat",
+    "body"
+  ],
+  "flagged_medium": [
+    "ticket",
+    "name"
+  ],
+  "columns": [
+    {
+      "column": "boat",
+      "severity": "high",
+      "single_feature_auc": 0.9728,
+      "missingness_auc": 0.9741,
+      "unique_ratio": 0.0248,
+      "deterministic_segments": [
+        {
+          "value": "15",
+          "support": 0.0306,
+          "positive_rate": 1.0
+        }
+      ],
+      "suspicious_name": true,
+      "reasons": [
+        "single-feature CV AUC 0.973 >= 0.9",
+        "deterministic segment(s): [{'value': '15', 'support': 0.0306, 'positive_rate': 1.0}]",
+        "missingness alone has AUC 0.974"
+      ]
+    },
+    {
+      "column": "body",
+      "severity": "high",
+      "single_feature_auc": 0.5711,
+      "missingness_auc": 0.5711,
+      "unique_ratio": 0.0879,
+      "deterministic_segments": [
+        {
+          "value": "__present__",
+          "support": 0.0879,
+          "positive_rate": 0.0
+        }
+      ],
+      "suspicious_name": true,
+      "reasons": [
+        "deterministic segment(s): [{'value': '__present__', 'support': 0.0879, 'positive_rate': 0.0}]"
+      ]
+    },
+    {
+      "column": "ticket",
+      "severity": "medium",
+      "single_feature_auc": 0.654,
+      "missingness_auc": 0.5,
+      "unique_ratio": 0.7536,
+      "deterministic_segments": [],
+      "suspicious_name": false,
+      "reasons": [
+        "identifier-like (unique ratio 0.75); memorisable, not generalisable"
+      ]
+    },
+    {
+      "column": "name",
+      "severity": "medium",
+      "single_feature_auc": 0.5,
+      "missingness_auc": 0.5,
+      "unique_ratio": 1.0,
+      "deterministic_segments": [],
+      "suspicious_name": false,
+      "reasons": [
+        "identifier-like (unique ratio 1.00); memorisable, not generalisable"
+      ]
+    },
+    {
+      "column": "sex",
+      "severity": "low",
+      "single_feature_auc": 0.7546,
+      "missingness_auc": 0.5,
+      "unique_ratio": 0.0019,
+      "deterministic_segments": [],
+      "suspicious_name": false,
+      "reasons": []
+    },
+    {
+      "column": "fare",
+      "severity": "low",
+      "single_feature_auc": 0.6788,
+      "missingness_auc": 0.5008,
+      "unique_ratio": 0.2512,
+      "deterministic_segments": [],
+      "suspicious_name": false,
+      "reasons": []
+    },
+    {
+      "column": "pclass",
+      "severity": "low",
+      "single_feature_auc": 0.6579,
+      "missingness_auc": 0.5,
+      "unique_ratio": 0.0029,
+      "deterministic_segments": [],
+      "suspicious_name": false,
+      "reasons": []
+    },
+    {
+      "column": "home.dest",
+      "severity": "low",
+      "single_feature_auc": 0.6379,
+      "missingness_auc": 0.5969,
+      "unique_ratio": 0.3142,
+      "deterministic_segments": [],
+      "suspicious_name": false,
+      "reasons": []
+    },
+    {
+      "column": "cabin",
+      "severity": "low",
+      "single_feature_auc": 0.625,
+      "missingness_auc": 0.6235,
+      "unique_ratio": 0.148,
+      "deterministic_segments": [],
+      "suspicious_name": false,
+      "reasons": []
+    },
+    {
+      "column": "sibsp",
+      "severity": "low",
+      "single_feature_auc": 0.5939,
+      "missingness_auc": 0.5,
+      "unique_ratio": 0.0067,
+      "deterministic_segments": [],
+      "suspicious_name": false,
+      "reasons": []
+    },
+    {
+      "column": "parch",
+      "severity": "low",
+      "single_feature_auc": 0.5837,
+      "missingness_auc": 0.5,
+      "unique_ratio": 0.0067,
+      "deterministic_segments": [],
+      "suspicious_name": false,
+      "reasons": []
+    },
+    {
+      "column": "embarked",
+      "severity": "low",
+      "single_feature_auc": 0.5828,
+      "missingness_auc": 0.5,
+      "unique_ratio": 0.0029,
+      "deterministic_segments": [],
+      "suspicious_name": false,
+      "reasons": []
+    },
+    {
+      "column": "age",
+      "severity": "low",
+      "single_feature_auc": 0.5635,
+      "missingness_auc": 0.5422,
+      "unique_ratio": 0.0879,
+      "deterministic_segments": [],
+      "suspicious_name": false,
+      "reasons": []
+    }
+  ]
+}

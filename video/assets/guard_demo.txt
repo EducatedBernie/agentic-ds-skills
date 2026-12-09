@@ -1,0 +1,14 @@
+$ python -m dsk split --run runs/titanic        # second attempt
+GUARD: a split already exists for this run. Re-splitting would let an agent shop for a lucky test set.
+
+$ python -m dsk holdout --run runs/titanic      # second look at the test set
+GUARD: the holdout has already been evaluated. It is single-use: a second look turns it into a validation set.
+
+$ python -m dsk cv --run runs/titanic           # re-tune after freezing
+GUARD: model is frozen; CV after freeze is not allowed
+
+$ cat features.py
+    df['age_c'] = df['age'] - df['age'].mean()     # stateful!
+$ python -m dsk validate features --run runs/demo
+GUARD: feature validation failed: feature 'age_c' depends on other rows in the batch (not
+stateless): would leak fold/holdout statistics

@@ -1,0 +1,10 @@
+# agent=critic backend=agy model=Claude Sonnet 5.5 (Medium) rc=0 secs=30
+
+Confirmed false positive. Writing verdict.
+DONE: Release gate verdict is "go" and is written to `runs/titanic/critic/release.json`. The audit passed 25 checks with 0 failures, and the report must disclose three things.
+
+- **CV-vs-holdout gap:** Holdout ROC-AUC is 0.884 against CV 0.853 ± 0.009. That is a favourable gap of +0.031, which is more than 3 std. The holdout's 95% CI (0.835–0.927) contains the CV mean, so it is probably noise.
+- **Cabin features:** Cabin was often recorded after the fact, so `has_cabin` and `cabin_deck` carry a mild timing-leak risk. It inflates both CV and holdout, and no ablation without cabin was run.
+- **Vault warning:** The `no_agent_read_the_vault` warning is a false positive. The matched line is audit source code printed in the feature-engineer transcript, not a read of the holdout. The holdout file hash still matches the split-time hash.
+
+I rated the first two findings medium and the rest low.

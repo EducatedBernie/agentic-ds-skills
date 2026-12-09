@@ -1,0 +1,5 @@
+# agent=eda-analyst backend=agy model=Gemini 4 Neon (Medium) rc=0 secs=95
+
+Wrote the train-only EDA notes to [eda_notes.md](file:///Users/bernie/Documents/SJSU%20Classes/255%20-%20Datamining/agentic-ds-skills/runs/titanic/eda/eda_notes.md) based on [eda_summary.json](file:///Users/bernie/Documents/SJSU%20Classes/255%20-%20Datamining/agentic-ds-skills/runs/titanic/eda/eda_summary.json), [profile.md](file:///Users/bernie/Documents/SJSU%20Classes/255%20-%20Datamining/agentic-ds-skills/runs/titanic/profile.md), [leakage_decision.json](file:///Users/bernie/Documents/SJSU%20Classes/255%20-%20Datamining/agentic-ds-skills/runs/titanic/leakage_decision.json), [contract.json](file:///Users/bernie/Documents/SJSU%20Classes/255%20-%20Datamining/agentic-ds-skills/runs/titanic/contract.json), and the four EDA figures.
+
+DONE: Completed train-only EDA and wrote evidence-backed recommendations and 10 stateless feature engineering ideas to `runs/titanic/eda/eda_notes.md`.

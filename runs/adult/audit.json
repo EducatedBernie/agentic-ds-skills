@@ -1,0 +1,169 @@
+{
+  "passed": true,
+  "n_checks": 26,
+  "n_failed": 0,
+  "n_warnings": 0,
+  "checks": [
+    {
+      "check": "ledger_hash_chain_intact",
+      "passed": true,
+      "level": "info",
+      "detail": "every entry chains to the previous one"
+    },
+    {
+      "check": "protocol_order",
+      "passed": true,
+      "level": "info",
+      "detail": "first occurrence order: ['split', 'leakage_probe', 'leakage_decision', 'eda', 'features_validated', 'cv', 'freeze', 'holdout_open', 'holdout']"
+    },
+    {
+      "check": "eda_on_this_split_before_features",
+      "passed": true,
+      "level": "info",
+      "detail": "train-only EDA of this run's split preceded feature engineering"
+    },
+    {
+      "check": "nothing_retuned_after_freeze",
+      "passed": true,
+      "level": "info",
+      "detail": "no CV/feature/leakage changes after freeze"
+    },
+    {
+      "check": "contract_unchanged_since_split",
+      "passed": true,
+      "level": "info",
+      "detail": "primary metric / test size / seed fixed before any modelling (no metric shopping)"
+    },
+    {
+      "check": "stratified_split",
+      "passed": true,
+      "level": "info",
+      "detail": "positive rate train 0.2394 vs holdout 0.2394"
+    },
+    {
+      "check": "single_split",
+      "passed": true,
+      "level": "info",
+      "detail": "1 split(s)"
+    },
+    {
+      "check": "no_train_holdout_row_overlap",
+      "passed": true,
+      "level": "info",
+      "detail": "0 identical rows shared"
+    },
+    {
+      "check": "holdout_file_untouched",
+      "passed": true,
+      "level": "info",
+      "detail": "holdout hash equals split-time hash"
+    },
+    {
+      "check": "train_file_untouched",
+      "passed": true,
+      "level": "info",
+      "detail": "train hash equals split-time hash"
+    },
+    {
+      "check": "every_leakage_flag_decided",
+      "passed": true,
+      "level": "info",
+      "detail": "all flagged columns dropped or justified"
+    },
+    {
+      "check": "no_high_severity_leak_kept",
+      "passed": true,
+      "level": "info",
+      "detail": "all high-severity flags dropped"
+    },
+    {
+      "check": "dropped_columns_not_used",
+      "passed": true,
+      "level": "info",
+      "detail": "no dropped column appears in the feature spec"
+    },
+    {
+      "check": "feature_engineering_stateless",
+      "passed": true,
+      "level": "info",
+      "detail": "add_features is row-wise (re-fit-free), so it cannot leak fold statistics"
+    },
+    {
+      "check": "baseline_included",
+      "passed": true,
+      "level": "info",
+      "detail": [
+        "dummy_most_frequent",
+        "dummy_stratified",
+        "hist_gb",
+        "logreg"
+      ]
+    },
+    {
+      "check": "multi_metric",
+      "passed": true,
+      "level": "info",
+      "detail": "9 metrics reported per model"
+    },
+    {
+      "check": "cv_budget_respected",
+      "passed": true,
+      "level": "info",
+      "detail": "1 CV run(s), budget 3"
+    },
+    {
+      "check": "pipeline_inside_cv",
+      "passed": true,
+      "level": "info",
+      "detail": "nested CV: outer StratifiedKFold(5) for estimates, inner StratifiedKFold(3) GridSearch on the primary metric; all preprocessing inside the Pipeline (re-fit per fold); training split only"
+    },
+    {
+      "check": "frozen_file_unmodified",
+      "passed": true,
+      "level": "info",
+      "detail": "frozen.json hash matches ledger"
+    },
+    {
+      "check": "artifacts_unchanged_since_freeze",
+      "passed": true,
+      "level": "info",
+      "detail": "contract, leakage decision, features, plan, selection unchanged"
+    },
+    {
+      "check": "threshold_from_oof_not_holdout",
+      "passed": true,
+      "level": "info",
+      "detail": "out-of-fold predictions on the training split (holdout untouched)"
+    },
+    {
+      "check": "selected_model_beats_baseline",
+      "passed": true,
+      "level": "info",
+      "detail": "hist_gb vs dummy_most_frequent on roc_auc"
+    },
+    {
+      "check": "holdout_evaluated_exactly_once",
+      "passed": true,
+      "level": "info",
+      "detail": "opened 1x, evaluated 1x"
+    },
+    {
+      "check": "cv_holdout_consistency",
+      "passed": true,
+      "level": "info",
+      "detail": "CV 0.9291 \u00b1 0.0017 vs holdout 0.9258 (gap -0.0033)"
+    },
+    {
+      "check": "holdout_beats_baseline",
+      "passed": true,
+      "level": "info",
+      "detail": "roc_auc: model 0.9258 vs dummy 0.5000"
+    },
+    {
+      "check": "no_agent_read_the_vault",
+      "passed": true,
+      "level": "info",
+      "detail": "no agent transcript shows a read of the holdout vault"
+    }
+  ]
+}

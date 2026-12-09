@@ -1,0 +1,4 @@
+{
+  "model": "logreg",
+  "reason": "Highest mean ROC-AUC (0.853 ± 0.009), well above the best dummy baseline (0.512 ± 0.058). The simpler logreg is preferred under the one-standard-error rule: hist_gb is within one standard deviation at 0.850 ± 0.012 but does not improve the primary metric. Secondary metrics are comparable (AP 0.825 ± 0.012 and F1 0.728 ± 0.030), with no calibration red flag: brier is slightly worse than hist_gb (0.144 ± 0.007 vs 0.142 ± 0.005) while log-loss is slightly better (0.450 ± 0.015 vs 0.451 ± 0.019)."
+}

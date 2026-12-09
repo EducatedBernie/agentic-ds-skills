@@ -1,0 +1,15 @@
+# agent=critic backend=agy model=Claude Sonnet 5.5 (Medium) rc=0 secs=25
+
+I wrote the verdict to `runs/titanic/critic/data.json`: **go**, with three low-severity findings and no high ones.
+
+- **Audit:** `dsk audit` passed all 11 checks.
+- **Contract and split:** the contract and split are fixed and honest. Primary metric `roc_auc`, seed 42 and test size 0.2 were set before any modelling. There is one stratified split, with positive rate 0.382 in train and 0.382 in holdout, and no rows shared between them.
+- **Leakage:** `boat` and `body` (high severity) are dropped. `name` and `ticket` (identifiers) are dropped with `allow_derived`. Each has a timing reason.
+- **Low-severity notes:**
+  - `cabin` and `home.dest` are kept implicitly, with no explicit decision, and their missingness may be partly post-hoc.
+  - Features derived from `name` and `ticket` must stay row-wise (title, prefix). I haven't checked `features.py`, so this is for the model gate.
+  - The contract rationale calls a 38% positive rate "moderate class imbalance", which is only loose wording.
+
+I ran `dsk validate contract` after writing the file but discarded its output, so I haven't confirmed it passed.
+
+DONE: Data gate verdict "go" — audit passes 11/11, the split is stratified and clean, and the high-severity leaks (`boat`, `body`) and identifiers are dropped; only low-severity notes remain.

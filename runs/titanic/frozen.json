@@ -1,0 +1,32 @@
+{
+  "model": "logreg",
+  "params": {
+    "C": 0.1,
+    "class_weight": "balanced"
+  },
+  "threshold": 0.44,
+  "threshold_objective": "f1",
+  "threshold_source": "out-of-fold predictions on the training split (holdout untouched)",
+  "oof_metrics_at_threshold": {
+    "roc_auc": 0.8485780525502318,
+    "average_precision": 0.8137219909373248,
+    "f1": 0.7413394919168591,
+    "balanced_accuracy": 0.7891943585780525,
+    "accuracy": 0.7860553963705826,
+    "precision": 0.6888412017167382,
+    "recall": 0.8025,
+    "brier": 0.14845398666101756,
+    "log_loss": 0.46255892731277165
+  },
+  "cv_primary_mean": 0.854509466308885,
+  "cv_primary_std": 0.011098761620955754,
+  "selection_reason": "Selected logreg: it has the highest nested-CV ROC-AUC at 0.855 +/- 0.011 and decisively beats the best dummy baseline (0.512 +/- 0.058) by a margin far larger than fold noise. Random forest (0.854 +/- 0.014) and hist_gb (0.851 +/- 0.010) are within one standard deviation of logreg, so the one-standard-error rule favors the simpler linear model. Secondary metrics show no red flags (average precision 0.824 +/- 0.011, F1 0.727 +/- 0.036); calibration is stable and strong (Brier 0.143 +/- 0.007, log loss 0.450 +/- 0.015), though random forest is marginally better on both calibration metrics.",
+  "hashes": {
+    "contract.json": "97e9cae3f4323d39e2042878e2394c3b64993725f97ec4b48f5edf495e9a77ee",
+    "leakage_decision.json": "0526a50a4a3da6ae8725e56efd63dea6bc4af7be0b39ab4bcb5d10310044c951",
+    "features.py": "200093118da6de4fa46370fbd130d00bc1624673f11f7ccbad017bfddc8b2140",
+    "feature_spec.json": "7786fc1d4f5273fcce01978823f040b98f0d80288de268b97181df8fddc72c22",
+    "model_plan.json": "e31c4e89c827bf7018df7e336f3a247a1215570d442481d716ee53e5b9b0811e",
+    "selection.json": "ecf35e8ecc3333b529aa9db5e671cf87e71c842e8843b8ab9d31659aa15ab48a"
+  }
+}

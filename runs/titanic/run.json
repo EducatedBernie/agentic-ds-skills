@@ -1,0 +1,8 @@
+{
+  "dataset": "titanic",
+  "source": "openml",
+  "target": "survived",
+  "positive_label": "1",
+  "description": "Titanic passenger manifest (OpenML 40945, 1,309 rows). Predict whether a passenger survived.",
+  "created": "2026-12-09T00:34:44+00:00"
+}

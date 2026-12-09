@@ -1,0 +1,23 @@
+{
+  "drop": [
+    {
+      "column": "boat",
+      "reason": "Lifeboat assignment is determined during the sinking and is not known when a pre-outcome survival prediction would be made."
+    },
+    {
+      "column": "body",
+      "reason": "Body identification is recorded only after death and recovery, so it is not known at prediction time."
+    },
+    {
+      "column": "ticket",
+      "reason": "The ticket value is known before departure, but the raw high-cardinality ticket number is an identifier; pre-outcome components such as its prefix may be extracted with a stateless row-wise rule.",
+      "allow_derived": true
+    },
+    {
+      "column": "name",
+      "reason": "The passenger name is known before departure, but the raw value is a unique identifier; pre-outcome components such as title may be extracted with a stateless row-wise rule.",
+      "allow_derived": true
+    }
+  ],
+  "keep": []
+}

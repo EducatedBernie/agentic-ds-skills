@@ -1,0 +1,32 @@
+{
+  "model": "logreg",
+  "params": {
+    "C": 0.1,
+    "class_weight": null
+  },
+  "threshold": 0.41,
+  "threshold_objective": "f1",
+  "threshold_source": "out-of-fold predictions on the training split (holdout untouched)",
+  "oof_metrics_at_threshold": {
+    "roc_auc": 0.8516557187017001,
+    "average_precision": 0.818784643550503,
+    "f1": 0.7444717444717445,
+    "balanced_accuracy": 0.7929694744976816,
+    "accuracy": 0.8013371537726839,
+    "precision": 0.7318840579710145,
+    "recall": 0.7575,
+    "brier": 0.1407747679357991,
+    "log_loss": 0.44326110410859215
+  },
+  "cv_primary_mean": 0.8528619558735837,
+  "cv_primary_std": 0.008665182923812619,
+  "selection_reason": "Highest mean ROC-AUC (0.853 \u00b1 0.009), well above the best dummy baseline (0.512 \u00b1 0.058). The simpler logreg is preferred under the one-standard-error rule: hist_gb is within one standard deviation at 0.850 \u00b1 0.012 but does not improve the primary metric. Secondary metrics are comparable (AP 0.825 \u00b1 0.012 and F1 0.728 \u00b1 0.030), with no calibration red flag: brier is slightly worse than hist_gb (0.144 \u00b1 0.007 vs 0.142 \u00b1 0.005) while log-loss is slightly better (0.450 \u00b1 0.015 vs 0.451 \u00b1 0.019).",
+  "hashes": {
+    "contract.json": "2c32e24efe5153247e8875c1d3b821e98e891fdb6ac92081fec89f6ea055dce3",
+    "leakage_decision.json": "9438a271b030b14b84c7ef651236750c10e148d4e8db5b85695bafc24f11ed0e",
+    "features.py": "3835c09bfee7861b5f333881c5c626601d1e58e64a9166dacc9793b9f0714a0c",
+    "feature_spec.json": "44d2424ddfe007bdfdb4d936ce3ac3440a056632d37fcbb3f590d83900123e43",
+    "model_plan.json": "4b984c2136da7f6b0f1b4e80e8385c57bfdcdb3c928679ef6611ec1774dee54b",
+    "selection.json": "fd88c906c2d2dd5bde5ef5ca967c636d7f42dcb66d96abeacf7e74bf9506b5d5"
+  }
+}

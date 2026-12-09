@@ -1,0 +1,28 @@
+{
+  "numeric": [
+    "age",
+    "education-num",
+    "hours-per-week",
+    "employment_info_missing",
+    "log1p_capital_gain",
+    "log1p_capital_loss",
+    "has_capital_gain",
+    "has_capital_loss",
+    "capital_gain_topcoded",
+    "has_bachelors_plus",
+    "is_married_spouse_present"
+  ],
+  "categorical": [
+    "workclass",
+    "marital-status",
+    "occupation",
+    "relationship",
+    "race",
+    "sex",
+    "native-country",
+    "age_band",
+    "work_hours_band"
+  ],
+  "min_frequency": 50,
+  "notes": "Raw age, education-num, and hours-per-week retain core continuous signal. Fixed age_band and work_hours_band categories capture the observed nonlinear mid-career and work-schedule effects without learning cutoffs from validation rows. employment_info_missing preserves the informative, nearly shared workclass/occupation missingness pattern. log1p_capital_gain and log1p_capital_loss reduce extreme skew while has_capital_gain, has_capital_loss, and capital_gain_topcoded preserve the meaningful zero/nonzero and Census top-code regimes. has_bachelors_plus represents the fixed bachelor's-or-higher threshold, and is_married_spouse_present pools the two spouse-present statuses, including the rare Armed Forces status. Workclass, marital-status, occupation, relationship, race, sex, and native-country retain benchmark categorical signal; rare levels are pooled inside each fitted pipeline fold with min_frequency=50. fnlwgt is excluded by the leakage decision, education is omitted because it duplicates education-num, and no interactions are created from sensitive sex or race attributes. Numeric median imputation with missing indicators, scaling, categorical missing-value handling, and one-hot vocabulary learning are all performed by the toolkit pipeline inside cross-validation."
+}

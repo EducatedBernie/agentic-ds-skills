@@ -1,0 +1,13 @@
+{
+  "business_question": "Given US Census demographic and employment attributes (age, workclass, education, marital status, occupation, relationship, hours worked per week, capital gains/losses, and native country), estimate the probability that an individual's annual income exceeds $50K (class == '>50K') to support income-tier ranking and targeted outreach.",
+  "primary_metric": "roc_auc",
+  "secondary_metrics": [
+    "average_precision",
+    "f1",
+    "brier"
+  ],
+  "test_size": 0.2,
+  "seed": 42,
+  "threshold_objective": "f1",
+  "rationale": "The Adult / Census Income task (48,842 rows) is a moderately imbalanced binary classification problem (historically ~24% >50K, below the 30% threshold), so accuracy is inappropriate because a majority-class baseline already scores high. roc_auc is chosen as the primary metric because it evaluates threshold-independent ranking and discrimination across all operating points, which fits income-tier stratification and triage. Secondary metrics cover complementary aspects: average_precision captures precision-recall performance on the minority >50K class, f1 evaluates hard-decision quality at the operating threshold, and brier assesses probability calibration so predicted probabilities are trustworthy. A 20% holdout split (test_size=0.2, ~9,768 rows) provides ample statistical precision for final evaluation while retaining ~39,074 rows for training and cross-validation. threshold_objective='f1' balances false positives (targeting <=50K individuals as >50K) and false negatives (missing true >50K earners) directly on the positive class."
+}

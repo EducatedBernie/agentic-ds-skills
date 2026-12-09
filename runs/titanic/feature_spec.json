@@ -1,0 +1,27 @@
+{
+  "numeric": [
+    "age",
+    "sibsp",
+    "parch",
+    "fare",
+    "family_size",
+    "log1p_fare",
+    "log1p_fare_per_person",
+    "is_child",
+    "is_senior",
+    "has_cabin",
+    "has_home_dest"
+  ],
+  "categorical": [
+    "pclass",
+    "sex",
+    "embarked",
+    "family_size_group",
+    "title",
+    "sex_pclass",
+    "cabin_deck",
+    "ticket_prefix"
+  ],
+  "min_frequency": 10,
+  "notes": "Raw age, family counts, fare, sex, passenger class, and embarkation port retain pre-voyage manifest signal. family_size and its fixed solo/small/large grouping capture the observed non-linear family effect while preserving sibsp/parch composition. title is a fixed row-wise honorific extraction permitted from dropped raw name and preserves social/age signal; sex_pclass captures the strong non-additive class interaction. log1p_fare reduces heavy skew, and log1p_fare_per_person adjusts fare for party size. Fixed is_child (<12) and is_senior (>=60) flags expose age non-linearity while continuous age remains available. has_cabin and cabin_deck retain informative cabin missingness and coarse location without sparse raw cabin values; has_home_dest retains only the informative missingness of high-cardinality home.dest. ticket_prefix is a permitted row-wise structural derivative of dropped raw ticket, with rare prefixes pooled by Pipeline-fitted min_frequency. All numeric imputation, missing indicators, scaling, categorical imputation, rare-level pooling, and one-hot encoding are learned inside the Pipeline during CV."
+}

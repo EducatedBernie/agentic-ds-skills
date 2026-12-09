@@ -1,0 +1,60 @@
+{
+  "drop": [
+    {
+      "column": "boat",
+      "reason": "A lifeboat number is assigned during the sinking and evacuation, after the pre-sinking prediction time, so it is post-outcome information."
+    },
+    {
+      "column": "body",
+      "reason": "A body identifier exists only after a deceased passenger's body is recovered, which is after the survival outcome and prediction time."
+    },
+    {
+      "column": "ticket",
+      "reason": "The ticket is known before departure, but the raw value is an identifier-like passenger or booking code and is dropped under the raw-identifier rule; pre-departure ticket structure may be extracted row-wise.",
+      "allow_derived": true
+    },
+    {
+      "column": "name",
+      "reason": "The passenger's name is known before departure, but the raw value is a unique identifier and is dropped under the raw-identifier rule; pre-departure attributes such as an honorific may be extracted row-wise.",
+      "allow_derived": true
+    }
+  ],
+  "keep": [
+    {
+      "column": "pclass",
+      "reason": "Passenger class is recorded when the ticket is purchased and is known before departure and prediction time."
+    },
+    {
+      "column": "sex",
+      "reason": "Recorded sex is part of the passenger manifest and is known before departure and prediction time."
+    },
+    {
+      "column": "age",
+      "reason": "Passenger age is a pre-existing manifest attribute known, when recorded, before departure and prediction time."
+    },
+    {
+      "column": "sibsp",
+      "reason": "The number of accompanying siblings and spouses is determined from the booking or manifest before departure and prediction time."
+    },
+    {
+      "column": "parch",
+      "reason": "The number of accompanying parents and children is determined from the booking or manifest before departure and prediction time."
+    },
+    {
+      "column": "fare",
+      "reason": "The fare is set during ticket purchase and is known before departure and prediction time."
+    },
+    {
+      "column": "cabin",
+      "reason": "A cabin assignment, including whether none is recorded, is part of the pre-departure manifest available at prediction time."
+    },
+    {
+      "column": "embarked",
+      "reason": "The embarkation port is known once the passenger boards, before the voyage outcome and prediction time."
+    },
+    {
+      "column": "home.dest",
+      "reason": "The passenger's stated home or destination is manifest information supplied before departure and available at prediction time."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# agent=planner backend=agy model=Gemini 4 Neon (Medium) rc=0 secs=40
+
+Created and validated the problem contract in [contract.json](file:///Users/bernie/Documents/SJSU%20Classes/255%20-%20Datamining/agentic-ds-skills/runs/titanic/contract.json) (`dsk validate contract` passed with exit code 0):
+- **Primary metric:** `roc_auc` (threshold-independent ranking metric suited to moderately imbalanced binary survival prediction).
+- **Secondary metrics:** `average_precision`, `f1`, and `brier` (calibration).
+- **Split & threshold policy:** `test_size = 0.2` (~262 holdout rows out of 1,309, meeting the ≥250 guideline), `seed = 42`, `threshold_objective = "f1"`.
+
+DONE: Framed the Titanic survival prediction problem and wrote a validated problem contract to runs/titanic/contract.json using roc_auc as primary metric, average_precision/f1/brier as secondary metrics, 0.20 test_size, seed 42, and f1 threshold objective.
